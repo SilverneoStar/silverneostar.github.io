@@ -68,8 +68,8 @@ button,select,input{font:inherit;color:inherit}
 @keyframes bop{0%,50%,100%{transform:scale(1.03,.96)}25%{transform:translateY(-6%) rotate(-5deg)}75%{transform:translateY(-6%) rotate(5deg)}}
 .beat{position:absolute;z-index:-2;inset:auto 4% 62px;height:62%;display:flex;align-items:flex-end;gap:1.2%}
 .beat i{flex:1;height:calc(var(--h)*1%);border-radius:8px 8px 0 0;background:linear-gradient(var(--hot),#0000);opacity:.32;transform:scaleY(.12);transform-origin:bottom;transition:transform .5s}
-.playing .beat i{animation:pump var(--beat) ease-out infinite;animation-delay:calc(var(--n)*-1*var(--beat))}
-@keyframes pump{0%{transform:scaleY(1)}100%{transform:scaleY(.35)}}
+.playing .beat i{animation:pump calc(var(--beat)*2) ease-in-out infinite alternate;animation-delay:calc(var(--n)*-4*var(--beat))}
+@keyframes pump{from{transform:scaleY(1)}to{transform:scaleY(.4)}}
 .panel{grid-column:2;grid-row:1/3;padding:22px;border:3px solid var(--ink);border-radius:20px;background:var(--panel);box-shadow:0 14px 26px #0005}
 .panel h2{margin:0;font-size:25px;line-height:1.2;font-weight:600;overflow-wrap:anywhere}.alb{margin:4px 0 14px;color:var(--soft)}
 .seek{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;font-size:14px;font-variant-numeric:tabular-nums}
