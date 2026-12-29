@@ -41,7 +41,8 @@ h1{margin:0;font:inherit}.top p.lead{margin:0 auto 18px;max-width:52ch;color:var
 button,select,input{font:inherit;color:inherit}
 .seg button{min-height:44px;padding:7px 16px;border:0;border-radius:13px;background:none;cursor:pointer;font-weight:500}
 .seg button:hover{background:#fff2}.seg button[aria-pressed=true]{background:var(--hot);color:var(--on)}
-.rooms button{padding-inline:22px;font-size:17px}
+.rooms{display:inline-grid;grid-template-columns:1fr 1fr;max-width:calc(100% - 24px)}.rooms button{padding-inline:22px;font-size:17px;text-align:center;white-space:nowrap}
+@media(max-width:520px){.rooms button{padding-inline:8px;font-size:clamp(12.5px,3.7vw,15px)}}
 </style>
 </head>
 <body data-room="zzz">
