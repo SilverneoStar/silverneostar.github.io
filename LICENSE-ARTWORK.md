@@ -12,7 +12,7 @@ Cortado is licensed under the [Creative Commons Attribution-NonCommercial-NoDeri
 
 © 2026 SilverStarNeo. All rights reserved.
 
-This covers `assets/matcha*.webp` and Matcha wherever she appears in `og-image.jpg`.
+This covers `assets/matcha*.webp`, the drawing of her tails in `index.html`, and Matcha wherever she appears in `og-image.jpg`.
 
 ## Asking for permission
 
