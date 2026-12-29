@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Music Room · SilverStarNeo Galactic Café</title>
+<meta name="description" content="Official songs from Zenless Zone Zero and Neverness to Everness, played on a record player or an Arc, with Cortado and Matcha.">
+<meta name="theme-color" content="#161a33">
+<link rel="canonical" href="https://silverneostar.github.io/music/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Music Room · SilverStarNeo Galactic Café">
+<meta property="og:description" content="Official songs from Zenless Zone Zero and Neverness to Everness, played on a record player or an Arc.">
+<meta property="og:url" content="https://silverneostar.github.io/music/">
+<meta property="og:image" content="https://silverneostar.github.io/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.ico">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Lexend:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../assets/players.css">
+<style>
+:root{--space:#161a33;--roast:#2c1715;--cream:#fbead0;--soft:#e3d3d6;--leaf:#c4dc98;--ink:#24110e;--amber:#ffb547}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color-scheme:dark;background:var(--space);color:var(--cream);font:16px/1.55 Lexend,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--leaf);outline-offset:4px}
+.in{width:min(1180px,100% - 32px);margin-inline:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+[hidden]{display:none!important}
+body{--hot:#c8d600;--low:#96a200;--on:#141604;--wall:linear-gradient(100deg,#6b2a31,#4a2540 55%,#2b2a55);--panel:#241b33}
+body[data-room=nte]{--hot:#f7a3cb;--low:#d77aa9;--on:#2a0719;--wall:linear-gradient(100deg,#8f5a9c,#5c4a92 50%,#33408a);--panel:#271f45}
+.top{position:relative;overflow:clip;text-align:center;padding-bottom:26px;background:
+ radial-gradient(1.5px 1.5px at 12% 22%,#fff,#0000),radial-gradient(1px 1px at 31% 64%,#ffe3b8,#0000),radial-gradient(2px 2px at 47% 14%,#fff,#0000),radial-gradient(1px 1px at 66% 36%,#fff,#0000),radial-gradient(1.5px 1.5px at 83% 71%,#ffe3b8,#0000),radial-gradient(1px 1px at 92% 18%,#fff,#0000),radial-gradient(48% 70% at 74% 62%,#d9788c80,#0000),radial-gradient(40% 60% at 98% 20%,#3f9a9c80,#0000),radial-gradient(45% 55% at 20% 105%,#4f7f7a80,#0000),linear-gradient(#161a33,#2b2a55 60%,#5a3f6b);background-size:310px 270px,230px 330px,410px 350px,270px 210px,350px 290px,190px 230px,auto,auto,auto,auto}
+.lamps{position:absolute;inset:0 0 auto;width:100%;height:92px;overflow:visible;pointer-events:none}
+.sign{position:relative;display:inline-block;margin:34px 0 24px;padding:14px 30px 16px;border:3px solid var(--ink);border-radius:16px;background:repeating-linear-gradient(2deg,#0000 0 9px,#5a321d33 9px 10.5px),linear-gradient(#b57a4c,#8f5835);box-shadow:inset 0 3px #dba876,inset 0 -6px #6d3f26,0 10px 24px #0c0506aa;font:500 clamp(17px,1.8vw,21px)/1.2 Fredoka,sans-serif;color:#ffe9c9;text-align:center}
+.sign::before,.sign::after{content:"";position:absolute;bottom:100%;width:4px;height:260px;background:#c79c72;border-inline:1px solid var(--ink)}.sign::before{left:16%}.sign::after{right:16%}
+.sign b{display:flex;align-items:center;gap:10px;font-weight:600;font-size:1.75em;line-height:1.1;color:#fff6e4;text-shadow:0 2px #5a321d}.sign svg{width:.95em;height:.95em;flex:none}
+.top .sign{margin:78px 0 16px}
+.back{position:absolute;z-index:2;left:16px;top:14px;display:flex;align-items:center;min-height:44px;padding:6px 16px;border:2px solid var(--ink);border-radius:99px;background:#fbead0;color:#3a1c10;font-weight:500;text-decoration:none}
+h1{margin:0;font:inherit}.top p.lead{margin:0 auto 18px;max-width:52ch;color:var(--soft)}
+.seg{display:inline-flex;flex-wrap:wrap;gap:6px;padding:5px;border-radius:18px;background:#0006}
+button,select,input{font:inherit;color:inherit}
+.seg button{min-height:44px;padding:7px 16px;border:0;border-radius:13px;background:none;cursor:pointer;font-weight:500}
+.seg button:hover{background:#fff2}.seg button[aria-pressed=true]{background:var(--hot);color:var(--on)}
+.rooms button{padding-inline:22px;font-size:17px}
+</style>
+</head>
+<body data-room="zzz">
+<header class="top"><svg class="lamps" viewBox="0 0 1440 92" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><defs><radialGradient id="glow"><stop stop-color="#ffd79a" stop-opacity=".45"/><stop offset="1" stop-color="#ffd79a" stop-opacity="0"/></radialGradient></defs><path d="M0 8q180 66 360 0t360 0" fill="none"/><path d="M0 8q180 66 360 0M360 8q180 66 360 0M720 8q180 66 360 0M1080 8q180 66 360 0" fill="none" stroke="#8a6248" stroke-width="2.500"/><g transform="translate(80 38.81481481481481)"><circle cy="17" r="40" fill="url(#glow)"/><path d="M0-10V2" stroke="#8a6248" stroke-width="2"/><path d="M-13 17q0-14 13-14t13 14-13 14-13-14Z" fill="#ffd9a0" stroke="#24110e" stroke-width="2.500"/><path d="M4 4q9 3 9 13T3 30q6-12 1-26Z" fill="#8a4a2255"/><path d="M-7 12q1-5 5-6" stroke="#fff8" stroke-width="2.500" stroke-linecap="round" fill="none"/><path d="M-6 3H6M-5 31H5" stroke="#24110e" stroke-width="4" stroke-linecap="round"/></g><g transform="translate(270 40.75)"><circle cy="17" r="40" fill="url(#glow)"/><path d="M0-10V2" stroke="#8a6248" stroke-width="2"/><path d="M-13 17q0-14 13-14t13 14-13 14-13-14Z" fill="#cfe0a6" stroke="#24110e" stroke-width="2.500"/><path d="M4 4q9 3 9 13T3 30q6-12 1-26Z" fill="#8a4a2255"/><path d="M-7 12q1-5 5-6" stroke="#fff8" stroke-width="2.500" stroke-linecap="round" fill="none"/><path d="M-6 3H6M-5 31H5" stroke="#24110e" stroke-width="4" stroke-linecap="round"/></g><g transform="translate(630 40.75)"><circle cy="17" r="40" fill="url(#glow)"/><path d="M0-10V2" stroke="#8a6248" stroke-width="2"/><path d="M-13 17q0-14 13-14t13 14-13 14-13-14Z" fill="#ffd9a0" stroke="#24110e" stroke-width="2.500"/><path d="M4 4q9 3 9 13T3 30q6-12 1-26Z" fill="#8a4a2255"/><path d="M-7 12q1-5 5-6" stroke="#fff8" stroke-width="2.500" stroke-linecap="round" fill="none"/><path d="M-6 3H6M-5 31H5" stroke="#24110e" stroke-width="4" stroke-linecap="round"/></g><g transform="translate(800 38.81481481481481)"><circle cy="17" r="40" fill="url(#glow)"/><path d="M0-10V2" stroke="#8a6248" stroke-width="2"/><path d="M-13 17q0-14 13-14t13 14-13 14-13-14Z" fill="#cfe0a6" stroke="#24110e" stroke-width="2.500"/><path d="M4 4q9 3 9 13T3 30q6-12 1-26Z" fill="#8a4a2255"/><path d="M-7 12q1-5 5-6" stroke="#fff8" stroke-width="2.500" stroke-linecap="round" fill="none"/><path d="M-6 3H6M-5 31H5" stroke="#24110e" stroke-width="4" stroke-linecap="round"/></g><g transform="translate(990 40.75)"><circle cy="17" r="40" fill="url(#glow)"/><path d="M0-10V2" stroke="#8a6248" stroke-width="2"/><path d="M-13 17q0-14 13-14t13 14-13 14-13-14Z" fill="#ffc9a8" stroke="#24110e" stroke-width="2.500"/><path d="M4 4q9 3 9 13T3 30q6-12 1-26Z" fill="#8a4a2255"/><path d="M-7 12q1-5 5-6" stroke="#fff8" stroke-width="2.500" stroke-linecap="round" fill="none"/><path d="M-6 3H6M-5 31H5" stroke="#24110e" stroke-width="4" stroke-linecap="round"/></g><g transform="translate(1170 40.75)"><circle cy="17" r="40" fill="url(#glow)"/><path d="M0-10V2" stroke="#8a6248" stroke-width="2"/><path d="M-13 17q0-14 13-14t13 14-13 14-13-14Z" fill="#ffd9a0" stroke="#24110e" stroke-width="2.500"/><path d="M4 4q9 3 9 13T3 30q6-12 1-26Z" fill="#8a4a2255"/><path d="M-7 12q1-5 5-6" stroke="#fff8" stroke-width="2.500" stroke-linecap="round" fill="none"/><path d="M-6 3H6M-5 31H5" stroke="#24110e" stroke-width="4" stroke-linecap="round"/></g><g transform="translate(1360 38.81481481481481)"><circle cy="17" r="40" fill="url(#glow)"/><path d="M0-10V2" stroke="#8a6248" stroke-width="2"/><path d="M-13 17q0-14 13-14t13 14-13 14-13-14Z" fill="#cfe0a6" stroke="#24110e" stroke-width="2.500"/><path d="M4 4q9 3 9 13T3 30q6-12 1-26Z" fill="#8a4a2255"/><path d="M-7 12q1-5 5-6" stroke="#fff8" stroke-width="2.500" stroke-linecap="round" fill="none"/><path d="M-6 3H6M-5 31H5" stroke="#24110e" stroke-width="4" stroke-linecap="round"/></g></svg><a class="back" href="../">← Back to the café</a>
+ <h1 class="sign"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 1.800 3.100 6.700 7.300.900-5.400 5 1.400 7.200L12 18l-6.400 3.600L7 14.400l-5.400-5 7.300-.900Z" fill="#dfe5ec" stroke="#24110e" stroke-width="2" stroke-linejoin="round"/><path d="m12 4.500 0 11.500-4 2 1-4.500-3.500-3 4.600-.600Z" fill="#fff"/></svg>Music Room</b> SilverStarNeo Galactic Café</h1>
+ <p class="lead">Official songs only, straight from each game's own YouTube channels.</p>
+ <div class="seg rooms" role="group" aria-label="Choose a game"><button data-room="zzz" aria-pressed="true">Zenless Zone Zero</button><button data-room="nte" aria-pressed="false">Neverness to Everness</button></div>
+</header>
+<style>
+.room{background:var(--wall)}
+.room .in{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:22px 34px;grid-template-rows:auto 1fr;padding-block:30px 40px;align-items:start}
+.stage{position:relative;display:grid;place-items:end center;height:clamp(320px,36vw,455px);padding-bottom:46px;isolation:isolate}
+.stage::after{content:"";position:absolute;z-index:-1;left:0;right:0;bottom:0;height:62px;border:3px solid var(--ink);border-radius:10px;background:repeating-linear-gradient(90deg,#0000 0 150px,#5a321d 150px 153px),linear-gradient(#e0b184 0 8px,#b57a4c 8px 44px,#8a5533 44px)}
+.machine{width:min(60%,430px)}
+.pal{position:absolute;z-index:2;bottom:34px;width:24%;padding:0;border:0;background:none;cursor:pointer;transform-origin:50% 95%}
+.pal .fig{position:relative;display:block;transform-origin:50% 95%}
+.pal img{position:relative;display:block;width:100%;height:auto}.pal svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#pc{left:0}#pm{right:0;width:23%;bottom:42px}
+.tails{fill:none;stroke-linecap:round;stroke-linejoin:round}.shades{opacity:0;translate:0 -12%;transition:.35s}
+.tail g{transform-origin:44px 50px;animation:wag 2.6s ease-in-out infinite alternate}
+@keyframes wag{from{transform:rotate(-7deg)}to{transform:rotate(9deg)}}
+.playing .shades{opacity:1;translate:0 0}
+.playing .pal .fig{animation:bop calc(var(--beat)*2) ease-in-out infinite}.playing #pm .fig{animation-delay:calc(var(--beat)*-1)}.playing .tail g{animation-duration:var(--beat)}
+@keyframes bop{0%,50%,100%{transform:scale(1.03,.96)}25%{transform:translateY(-6%) rotate(-5deg)}75%{transform:translateY(-6%) rotate(5deg)}}
+.beat{position:absolute;z-index:-2;inset:auto 4% 62px;height:62%;display:flex;align-items:flex-end;gap:1.2%}
+.beat i{flex:1;height:calc(var(--h)*1%);border-radius:8px 8px 0 0;background:linear-gradient(var(--hot),#0000);opacity:.32;transform:scaleY(.12);transform-origin:bottom;transition:transform .5s}
+.playing .beat i{animation:pump var(--beat) ease-out infinite;animation-delay:calc(var(--n)*-1*var(--beat))}
+@keyframes pump{0%{transform:scaleY(1)}100%{transform:scaleY(.35)}}
+.panel{grid-column:2;grid-row:1/3;padding:22px;border:3px solid var(--ink);border-radius:20px;background:var(--panel);box-shadow:0 14px 26px #0005}
+.panel h2{margin:0;font-size:25px;line-height:1.2;font-weight:600;overflow-wrap:anywhere}.alb{margin:4px 0 14px;color:var(--soft)}
+.seek{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;font-size:14px;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;height:28px;margin:0;accent-color:var(--hot);cursor:pointer}
+.ctl{display:flex;align-items:center;justify-content:center;gap:10px;margin:8px 0 12px}
+.ctl button{display:grid;place-items:center;width:48px;height:48px;border:0;border-radius:50%;background:#fff1;cursor:pointer}.ctl button:hover{background:#fff3}.ctl button[aria-pressed=true]{background:#fff3;color:var(--hot)}
+.ctl #play{width:66px;height:66px;background:var(--hot);color:var(--on);border:3px solid var(--ink)}.ctl svg{width:24px;height:24px;fill:currentColor}.ctl #play svg{width:32px;height:32px}
+.vol{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center;font-size:14px}
+.note{margin:10px 0 0;font-size:14px;color:var(--soft)}.note:empty{display:none}
+#yt{margin-top:16px;aspect-ratio:16/9;min-height:200px;width:100%;overflow:hidden;border-radius:12px;background:#000}#yt iframe{display:block;width:100%;height:100%;border:0}
+.looks{grid-column:1;display:flex;flex-wrap:wrap;gap:12px 28px}.looks>div{display:grid;gap:6px}.looks span.l{font-size:14px;color:var(--soft)}
+@media(max-width:900px){.room .in{grid-template-columns:minmax(0,1fr);grid-template-rows:none;gap:22px;padding-block:18px 30px}.panel,.looks{grid-column:1;grid-row:auto}.stage{height:clamp(300px,82vw,500px)}.machine{width:min(70%,400px);margin-bottom:26px}.pal{width:25%;bottom:14px}#pm{width:24%;bottom:20px}}
+</style>
+<main id="room" class="room"><div class="in">
+ <section class="stage" aria-label="Player">
+  <div class="beat" id="beat" aria-hidden="true"></div>
+  <div class="machine" id="machine" aria-hidden="true"></div>
+  <button class="pal" id="pc" aria-label="Cortado"><span class="fig"><svg class="tail" viewBox="0 0 64 64" aria-hidden="true"><g fill="none"><path d="M42 50 Q59 55 63 45 Q66.500 35 60.500 26" stroke="#2B1D16" stroke-width="7.800" stroke-linecap="round" stroke-dasharray=".01 2.600"/><path d="M42 50 Q59 55 63 45 Q66.500 35 60.500 26" stroke="#2B1D16" stroke-width="6.800" stroke-linecap="round"/><path d="M42 50 Q59 55 63 45 Q66.500 35 60.500 26" stroke="#7A5238" stroke-width="5.200" stroke-linecap="round"/><path d="M42 50 Q59 55 63 45 Q66.500 35 60.500 26" stroke="#F3E3C8" stroke-width="5.200" stroke-dasharray="2.600 2.600"/></g></svg><img src="../assets/cortado.svg" alt="" width="256" height="256"><svg class="shades" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="sh" x2="0" y2="1"><stop stop-color="#5B3FA8"/><stop offset=".55" stop-color="#B24FA0"/><stop offset="1" stop-color="#F08A5D"/></linearGradient></defs><g stroke="#1A120D" stroke-width=".9" stroke-linejoin="round" fill="url(#sh)"><path d="M20.600 30.200H31V34q0 3.400-4 3.400h-2.600q-3.800 0-3.800-3.400Z"/><path d="M33 30.200h10.400V34q0 3.400-3.800 3.400H37q-4 0-4-3.400Z"/><path d="M31 31.200q1-.8 2 0" fill="none"/></g><path d="M22 31.400h2.600m9.800 0H37" stroke="#fff" stroke-width=".7" stroke-linecap="round" opacity=".7"/></svg></span></button>
+  <button class="pal" id="pm" aria-label="Matcha"><span class="fig"><svg class="tails" viewBox="0 0 360 347" aria-hidden="true"></svg><img src="../assets/matcha-body-neutral.webp" alt="" width="360" height="347"></span></button>
+ </section>
+ <section class="panel" aria-label="Now playing">
+  <h2 id="title" aria-live="polite">Loading songs…</h2><p class="alb" id="album">&nbsp;</p>
+  <div class="seek"><span id="now">0:00</span><input type="range" id="seek" min="0" max="1000" value="0" aria-label="Position in the song"><span id="len">0:00</span></div>
+  <div class="ctl">
+   <button id="shuffle" aria-pressed="false" aria-label="Shuffle" title="Shuffle"><svg viewBox="0 0 24 24"><path d="M16 3h5v5l-1.800-1.800-4.400 4.400-1.400-1.400 4.400-4.400zM3 5.400 4.400 4l15.600 15.600V16h1v5h-5v-1h3.600zM9.600 13l1.400 1.400-6.600 6.600L3 19.600z"/></svg></button>
+   <button id="prev" aria-label="Previous song" title="Previous"><svg viewBox="0 0 24 24"><path d="M18 6l-8.500 6L18 18zM6 6h2v12H6z"/></svg></button>
+   <button id="play" aria-label="Play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
+   <button id="next" aria-label="Next song" title="Next"><svg viewBox="0 0 24 24"><path d="M6 6l8.500 6L6 18zM16 6h2v12h-2z"/></svg></button>
+   <button id="repeat" aria-pressed="false" aria-label="Repeat this song" title="Repeat this song"><svg viewBox="0 0 24 24"><path d="M7 7h10v3l4-4-4-4v3H5v6h2zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2z"/></svg></button>
+  </div>
+  <label class="vol">Volume<input type="range" id="vol" min="0" max="100" value="70"></label>
+  <div id="yt"></div>
+  <p class="note" id="note" role="status"></p>
+ </section>
+ <div class="looks">
+  <div><span class="l">Player</span><div class="seg" id="kinds" role="group" aria-label="Player"><button data-v="deck">Record player</button><button data-v="arc">Arc</button></div></div>
+  <div><span class="l" id="styleL">Style</span><div class="seg" id="styles" role="group" aria-labelledby="styleL"></div></div>
+ </div>
+</div></main>
+<style>
+.list{padding:38px 0 50px}.list h2{margin:0 0 4px;font-size:29px;line-height:1.15;font-weight:600}.list p.n{margin:0 0 16px;color:var(--soft)}
+.find{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:18px}.find input{flex:1 1 240px;min-height:48px;padding:8px 18px;border:2px solid #fff4;border-radius:99px;background:#0004;font-size:16px}
+.albums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 18px;align-items:start}
+details{border:2px solid #fff2;border-radius:16px;background:#ffffff0d;overflow:hidden}details.cur{border-color:var(--hot)}
+summary{display:grid;grid-template-columns:64px minmax(0,1fr) 24px;gap:14px;align-items:center;padding:8px 14px 8px 8px;cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}summary::after{content:"";width:10px;height:10px;border:solid;border-width:0 3px 3px 0;rotate:45deg;translate:0 -3px;transition:.2s}[open]>summary::after{rotate:225deg;translate:0 3px}
+summary b{display:block;font-weight:600;line-height:1.25;overflow-wrap:anywhere}summary small{font-size:14px;color:var(--soft)}
+.th{display:block;width:64px;height:64px;overflow:hidden;border-radius:10px;background:#0006}.th img{width:100%;height:100%;object-fit:cover;transform:scale(1.34)}
+ol{margin:0;padding:0 8px 8px;list-style:none;max-height:420px;overflow-y:auto}
+ol button,ol a{display:flex;align-items:center;gap:12px;width:100%;min-height:46px;padding:7px 12px;border:0;border-radius:10px;background:none;text-align:left;text-decoration:none;cursor:pointer;overflow-wrap:anywhere}ol button:hover,ol a:hover{background:#fff2}ol button.on{background:var(--hot);color:var(--on);font-weight:600}
+ol i{flex:none;width:1.8em;font-style:normal;font-size:14px;opacity:.7}ol small{display:block;color:var(--soft)}
+footer{padding:0 0 38px;font-size:14px;color:var(--soft)}footer p{margin:0 0 8px;max-width:95ch}
+@media(max-width:760px){.albums{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="list"><div class="in">
+ <h2 id="lh">Songs</h2><p class="n" id="count"></p>
+ <div class="find"><input type="search" id="find" placeholder="Find a song or album" aria-label="Find a song or album"><div class="seg" id="vers" role="group" aria-label="Versions"><button data-v="all" aria-pressed="true">All</button><button data-v="main" aria-pressed="false">Main versions</button><button data-v="inst" aria-pressed="false">Instrumentals</button></div></div>
+ <div class="albums" id="albums"></div>
+</div></section>
+<footer><div class="in">
+ <p>Music plays in YouTube's own player from the games' official channels: <a href="https://www.youtube.com/channel/UCtRlMZIFYt3BOq31t0xvq8g">Sān-Z</a> (plus HoYoFair's Lofi Girl collab) for Zenless Zone Zero, and <a href="https://www.youtube.com/channel/UCSCFh5RDT1SI2Ko7t6o9Nrg">NTE10AM</a> and <a href="https://www.youtube.com/@NTE_Official">NTE Global</a> for Neverness to Everness. Nothing is copied or hosted here, and YouTube may show ads. By playing music you agree to <a href="https://www.youtube.com/t/terms">YouTube's Terms</a>; see also <a href="https://policies.google.com/privacy">Google's Privacy Policy</a>.</p>
+ <p>Unofficial fan project, not affiliated with HoYoverse, Hotta Studio, Perfect World Games or YouTube. Songs and cover art belong to their owners. Cortado and Matcha © 2026 SilverStarNeo.</p>
+</div></footer>
+<script src="../assets/tails.js"></script>
+<script src="room.js"></script>
+</body>
+</html>

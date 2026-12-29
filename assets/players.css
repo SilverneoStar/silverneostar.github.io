@@ -1,0 +1,28 @@
+/* The two music players: NTE's Arc player and ZZZ's record player, as on the team builders. */
+.arc{position:relative;display:block;aspect-ratio:680/600;width:100%;filter:drop-shadow(0 12px 18px #0008)}
+.arc>img{position:absolute;inset:0;width:100%;height:100%}
+.arc .disc{transform-origin:61.76% 61%;animation:pl-spin 6s linear infinite paused}
+.arc .art{position:absolute;left:12.647%;top:10.333%;width:44.118%;height:50%;overflow:hidden;border-radius:3.3% 0 0 3.3%;clip-path:polygon(0 0,100% 0,100% 84.67%,84.67% 100%,0 100%);background:#171a22}
+.arc .art::after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,#ffffff29,#0000 35%,#0000 75%,#ffffff0f)}
+.art img{display:block;width:100%;height:100%;object-fit:cover}
+.art img.wide{transform:scale(1.34)}
+@keyframes pl-spin{to{transform:rotate(360deg)}}
+.deck{--a:#c9cdd3;--b:#7d828a;--led:#ff4d3d;position:relative;display:block;width:100%;aspect-ratio:1/.86;border-radius:14px;border:3px solid #24110e;overflow:hidden;background:radial-gradient(120% 80% at 30% 0,#ffffff1f,#0000 60%),repeating-linear-gradient(90deg,#ffffff05 0 2px,#0000 2px 4px),linear-gradient(#34343a,#19191c);box-shadow:inset 0 2px 0 #dce0e866,inset 0 -8px 14px -6px #000a,0 14px 24px #0007}
+.deck .platter{position:absolute;left:44%;top:50%;width:76%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:repeating-conic-gradient(#1c1e22cc 0 1.6deg,#0000 1.6deg 6deg),conic-gradient(from 20deg,#9da2aa,#eef0f3 12%,#a7acb4 25%,#d9dce1 38%,#8e939b 50%,#eceef1 63%,#a2a7af 76%,#dfe2e6 88%,#9da2aa);box-shadow:0 6px 16px #000a,0 0 0 2px #0008}
+.deck .platter::before{content:"";position:absolute;inset:2.6%;border-radius:50%;background:#26262a}
+.deck .art{position:absolute;inset:4%;border-radius:50%;overflow:hidden;background:repeating-radial-gradient(circle,#0d0d0d 0 1px,#1b1b1b 1px 3px);animation:pl-spin 5s linear infinite paused}
+.deck .art::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,#0000 0 14%,#0000008c 14.5% 16%,#0000 16.5% 46%,#00000059 47%,#0000 48%),repeating-radial-gradient(circle,#0000001f 0 1px,#0000 1px 3px);box-shadow:inset 0 0 0 5px #000a}
+/* The light on a record stays put while it turns. */
+.deck .shine{position:absolute;inset:4%;border-radius:50%;background:conic-gradient(from 30deg,#0000 0 12%,#ffffff2e 16%,#0000 22% 62%,#ffffff24 66%,#0000 72%)}
+.deck .spindle{position:absolute;left:50%;top:50%;width:5%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,var(--a) 40%,var(--b) 80%);box-shadow:0 0 0 1px #0009}
+.deck .pivot{position:absolute;left:88%;top:14%;width:12%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,var(--a) 40%,var(--b) 80%);box-shadow:0 3px 6px #0008,0 0 0 4px #242528,0 0 0 5.5px var(--a)}
+.deck .arm{position:absolute;left:88%;top:14%;width:3.2%;height:60%;translate:-50% 0;transform-origin:50% 0;transform:rotate(3deg);border-radius:4px;background:linear-gradient(90deg,var(--b),#fff 42%,var(--b));box-shadow:0 0 0 1px #000a;filter:drop-shadow(0 3px 3px #0008);transition:transform .9s cubic-bezier(.3,.7,.2,1)}
+.deck .arm::after{content:"";position:absolute;left:50%;bottom:-8%;width:260%;height:14%;translate:-50% 0;rotate:-18deg;border-radius:3px;background:linear-gradient(var(--a),var(--b));box-shadow:0 0 0 1px #000a}
+.deck .led{position:absolute;left:6%;bottom:7%;width:3.4%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 36% 28%,#fffc,#0000 40%),#4a2a2a;box-shadow:0 0 0 2px #111,0 0 0 3.5px var(--a)}
+.deck .sticker{position:absolute;left:3.5%;top:4%;width:9.5%;height:auto;rotate:-8deg}
+.deck[data-finish=wood]{--a:#f6c36a;--b:#8a5522;--led:#ffb347;background:radial-gradient(120% 80% at 30% 0,#ffe6be33,#0000 60%),repeating-linear-gradient(93deg,#0000001f 0 1px,#0000 1px 7px,#ffd2a012 7px 9px,#0000 9px 15px),linear-gradient(#7a4b2f,#4a2b19 55%,#3a2113)}
+.deck[data-finish=urban]{--a:#e9e4d9;--b:#a9a396;--led:#c8f000;background:repeating-linear-gradient(-45deg,#ec7a2c 0 9px,#f1ede4 9px 18px) bottom/100% 4.5% no-repeat,radial-gradient(circle,#ffffff0d 1px,#0000 1.4px) 0 0/6px 6px,linear-gradient(#55575b,#36383b 60%,#2a2b2e)}
+.deck[data-finish=urban] .arm::after{background:linear-gradient(#f6923f,#c95a17)}.deck[data-finish=urban] .led{bottom:9%}
+.playing .arc .disc,.playing .deck .art{animation-play-state:running}
+.playing .deck .arm{transform:rotate(24deg)}
+.playing .deck .led{background:radial-gradient(circle at 36% 28%,#fff,#0000 45%),var(--led);box-shadow:0 0 0 2px #111,0 0 0 3.5px var(--a),0 0 12px var(--led)}

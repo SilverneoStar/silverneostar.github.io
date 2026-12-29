@@ -6,8 +6,8 @@ Cortado and his sister Matcha, the hosts of the SilverStarNeo Galactic Café, ar
 
 ## What this covers
 
-- Cortado's pictures in `assets/cortado*.svg`, the drawing of his tail in `index.html`, and `favicon.ico`
-- Matcha's pictures in `assets/matcha*.webp`, and the drawing of her tails in `index.html`
+- Cortado's pictures in `assets/cortado*.svg`, the drawings of his tail and sunglasses in `index.html` and `music/index.html`, and `favicon.ico`
+- Matcha's pictures in `assets/matcha*.webp`, and the drawing of her tails in `assets/tails.js`
 - Both of them wherever they appear in `og-image.jpg`
 - Every Cortado and Matcha sticker, emote and social media image published by SilverStarNeo, wherever it is posted
 

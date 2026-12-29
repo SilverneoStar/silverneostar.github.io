@@ -140,6 +140,28 @@ h1{margin:0 0 12px;font:600 clamp(32px,4.2vw,50px)/1.05 Lexend,sans-serif;letter
   <p class="what">Form teams of four, gear them with Motives and Epiphanies, and track reset times.</p><span class="go">Open Silver Palace Team Builder</span></div></a></li>
 </ul></main>
 
+<link rel="stylesheet" href="assets/players.css">
+<style>
+.tunes{background:linear-gradient(100deg,#5b2730,#6a3350 45%,#3d3a78);padding:44px 0}
+.tunes .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:36px;align-items:center}
+.tunes h2{margin:0 0 8px;font-size:32px;line-height:1.1;font-weight:600}.tunes p{margin:0 0 20px;max-width:46ch}
+.doors{display:flex;flex-wrap:wrap;gap:12px}
+.doors a{display:flex;align-items:center;min-height:48px;padding:9px 20px;border:3px solid var(--ink);border-radius:14px;background:#c8d600;box-shadow:inset 0 -5px #96a200;color:#141604;font-weight:600;text-decoration:none}
+.doors a+a{background:#f7a3cb;box-shadow:inset 0 -5px #d77aa9;color:#2a0719}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:center}.pair .deck{rotate:-3deg}.pair .arc{rotate:3deg}
+.tunes:hover .arc .disc,.tunes:hover .deck .art{animation-play-state:running}.tunes:hover .deck .arm{transform:rotate(24deg)}
+@media(max-width:760px){.tunes .in{grid-template-columns:minmax(0,1fr)}.pair{order:-1}}
+</style>
+<section class="tunes"><div class="in"><div>
+ <h2>Step into the Music Room</h2>
+ <p>Official songs from Zenless Zone Zero and Neverness to Everness, played on a record player or an Arc.</p>
+ <div class="doors"><a href="music/#zzz">Play ZZZ songs</a><a href="music/#nte">Play NTE songs</a></div>
+</div><div class="pair" aria-hidden="true">
+ <span class="deck" data-finish="classic"><img class="sticker" src="assets/matcha-mini.webp" alt=""><span class="platter"><span class="art"><img src="assets/galaxy.webp" alt="" loading="lazy"></span><span class="shine"></span><span class="spindle"></span></span><span class="arm"></span><span class="pivot"></span><span class="led"></span></span>
+ <span class="arc"><img class="disc" src="assets/arc-player/disc-liquid.svg" alt=""><img src="assets/arc-player/hub.svg" alt=""><img src="assets/arc-player/case.svg" alt=""><span class="art"><img src="assets/galaxy.webp" alt="" loading="lazy"></span></span>
+</div></div></section>
+
+
 <style>
 .crew{background:#cfe89b;color:#1f2f10;padding:44px 0 0}
 .crew .in{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:28px;align-items:end}
@@ -219,43 +241,7 @@ for(const id in bots){
  });
 }
 
-// Matcha's two tails: drawn lines that start behind her body and bend toward the tip, as on the team builders.
-{
-const N=26,TAU=Math.PI*2;
-const spine=pts=>{
- const fine=[];
- for(let k=0;k<=80;k++){
-  const u=k/80*(pts.length-1),i=Math.min(pts.length-2,Math.floor(u)),f=u-i,[a,b,c,d]=[pts[Math.max(0,i-1)],pts[i],pts[i+1],pts[Math.min(pts.length-1,i+2)]];
-  fine.push([0,1].map(j=>.5*(2*b[j]+(c[j]-a[j])*f+(2*a[j]-5*b[j]+4*c[j]-d[j])*f*f+(3*b[j]-a[j]-3*c[j]+d[j])*f*f*f)));
- }
- const dist=[0];for(let i=1;i<fine.length;i++)dist.push(dist[i-1]+Math.hypot(fine[i][0]-fine[i-1][0],fine[i][1]-fine[i-1][1]));
- const total=dist[80],even=[];
- for(let k=0,i=0;k<=N;k++){const at=total*k/N;while(i<79&&dist[i+1]<at)i++;const f=(at-dist[i])/(dist[i+1]-dist[i]);even.push([0,1].map(j=>fine[i][j]+(fine[i+1][j]-fine[i][j])*f))}
- return{root:even[0],step:total/N,turns:even.slice(1).map((p,i)=>Math.atan2(p[1]-even[i][1],p[0]-even[i][0]))};
-};
-const tails=[
- {line:spine([[250,196],[279,174],[302,150],[312,122],[311,101]]),swing:.36,lag:0},
- {line:spine([[248,214],[284,211.5],[315,208],[336,196],[345,179],[345,161]]),swing:.42,lag:1.1}];
-const path=p=>'M'+p.map(q=>q[0].toFixed(2)+' '+q[1].toFixed(2)).join('L');
-const shapes=({line:{root,step,turns},swing,lag},phase)=>{
- let[x,y]=root;const all=[[x,y]];
- turns.forEach((t,i)=>{const free=Math.max(0,((i+1)/N-.22)/.78),a=t+swing*free*Math.sin(phase-lag-1.5*free);x+=Math.cos(a)*step;y+=Math.sin(a)*step;all.push([x,y])});
- const mid=all.slice(10,16),shine=mid.map(([x,y],i)=>{const a=mid[Math.max(0,i-1)],b=mid[Math.min(5,i+1)],l=Math.hypot(b[0]-a[0],b[1]-a[1]);return[x+(b[1]-a[1])/l*4.2,y-(b[0]-a[0])/l*4.2]});
- return[path(all),path(all),path(all.slice(19)),path(shine)];
-};
-const ink=[['#1c281e',29.5],['#f0eee0',18.6],['#9ccb84',18.6],['#fffdf4',3.2]];
-for(const svg of document.querySelectorAll('.tails')){
- const lines=tails.flatMap(()=>ink.map(([c,w])=>{const p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('stroke',c);p.setAttribute('stroke-width',w);svg.append(p);return p}));
- const draw=phase=>tails.flatMap(t=>shapes(t,phase)).forEach((d,i)=>lines[i].setAttribute('d',d));
- draw(0);
- if(calm)continue;
- let phase=0,last=performance.now(),seen=true;
- const sway=now=>{if(!seen)return;phase=(phase+Math.min(100,now-last)/1000/(svg.closest('.on')?1.3:3.6)*TAU)%TAU;last=now;draw(phase);requestAnimationFrame(sway)};
- requestAnimationFrame(sway);
- // Rest while off screen.
- new IntersectionObserver(([e])=>{const was=seen;seen=e.isIntersecting;if(seen&&!was)requestAnimationFrame(sway)}).observe(svg);
-}
-}
 }</script>
+<script src="assets/tails.js"></script>
 </body>
 </html>
