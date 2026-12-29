@@ -18,7 +18,7 @@ One static page, `index.html`, with its pictures in `assets/`. There is no build
 
 `music/` is the Music Room. It plays the official songs in the ZZZ and NTE team builders' own lists (`music/playlist.txt` on each site), so a song added there shows up here too; albums marked `fan upload` are left out, and so are the songs in `NOT_OFFICIAL` in `music/room.js`.
 
-The site remembers the last builder a visitor opened (`cafe-hub-last`) and their Music Room settings (`cafe-music-room`), in their own browser. The team builders share the same browser storage because they share the same address, so these pages must never clear or change any other key.
+The site remembers the last builder a visitor opened (`cafe-hub-last`) and their Music Room settings (`cafe-music-room`) and favourite and hidden songs (`cafe-music-songs`), in their own browser. The team builders share the same browser storage because they share the same address, so these pages must never clear or change any other key.
 
 ## Legal
 
