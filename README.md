@@ -20,6 +20,6 @@ The page remembers the last builder a visitor opened, in their own browser, unde
 
 ## Legal
 
-The source code is released under the [MIT License](LICENSE). Cortado and Matcha are original artwork and are not covered by it: see [LICENSE-ARTWORK.md](LICENSE-ARTWORK.md). Attribution is in [NOTICE.md](NOTICE.md), and every outside source is listed in [SOURCES.md](SOURCES.md).
+The source code is released under the [MIT License](LICENSE). Cortado and Matcha are original artwork and are not covered by it: see [LICENSE-ARTWORK.md](LICENSE-ARTWORK.md). Non-commercial fan art is welcome, with credit. Attribution is in [NOTICE.md](NOTICE.md), and every outside source is listed in [SOURCES.md](SOURCES.md).
 
 Rights holders may request changes or removal of any content by [opening an issue](https://github.com/SilverneoStar/silverneostar.github.io/issues).
