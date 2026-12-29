@@ -1,19 +1,28 @@
-# Artwork license
+# Cortado and Matcha artwork license
 
-## Cortado
+Cortado and his sister Matcha, the hosts of the SilverStarNeo Galactic Café, are original artwork.
 
 © 2026 SilverStarNeo. Some rights reserved.
 
-This covers `assets/cortado*.svg`, the drawing of his tail in `index.html`, `favicon.ico`, and Cortado wherever he appears in `og-image.jpg`.
+## What this covers
 
-Cortado is licensed under the [Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International License](https://creativecommons.org/licenses/by-nc-nd/4.0/) (CC BY-NC-ND 4.0). In short, you may share Cortado images unchanged, for non-commercial purposes, as long as you credit **SilverStarNeo** and link to this project. This summary is not the license; the [full legal text](https://creativecommons.org/licenses/by-nc-nd/4.0/legalcode) applies.
+- Cortado's pictures in `assets/cortado*.svg`, the drawing of his tail in `index.html`, and `favicon.ico`
+- Matcha's pictures in `assets/matcha*.webp`, and the drawing of her tails in `index.html`
+- Both of them wherever they appear in `og-image.jpg`
+- Every Cortado and Matcha sticker, emote and social media image published by SilverStarNeo, wherever it is posted
 
-## Matcha
+## Terms
 
-© 2026 SilverStarNeo. All rights reserved.
+This artwork is licensed under the [Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International License](https://creativecommons.org/licenses/by-nc-nd/4.0/) (CC BY-NC-ND 4.0).
 
-This covers `assets/matcha*.webp`, the drawing of her tails in `index.html`, and Matcha wherever she appears in `og-image.jpg`.
+In short, you may share Cortado and Matcha images unchanged, for non-commercial purposes, as long as you credit **SilverStarNeo** and link to this project. You may not:
 
-## Asking for permission
+- edit, redraw, trace or remix Cortado or Matcha, or make new artwork of them
+- remove or cover the `salman-SilverStarneo` watermark
+- use Cortado or Matcha for anything commercial, including merchandise, ads or paid content
+- use Cortado or Matcha as the logo, avatar or mascot of another account, server, product or project
+- present Cortado or Matcha as your own creation
 
-For any use these terms don't allow, ask first by [opening an issue](https://github.com/SilverneoStar/silverneostar.github.io/issues).
+This summary is not the license; the [full legal text](https://creativecommons.org/licenses/by-nc-nd/4.0/legalcode) applies. For any use these terms don't allow, ask first by [opening an issue](https://github.com/SilverneoStar/silverneostar.github.io/issues).
+
+The source code of this project is covered separately by the [MIT License](LICENSE), which does not extend to this artwork.
