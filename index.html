@@ -142,38 +142,43 @@ h1{margin:0 0 12px;font:600 clamp(32px,4.2vw,50px)/1.05 Lexend,sans-serif;letter
 
 <link rel="stylesheet" href="assets/players.css">
 <style>
-.tunes{background:linear-gradient(100deg,#5b2730,#6a3350 45%,#3d3a78);padding:44px 0}
+/* Each section's backdrop starts above its top edge and fades in over the one before. */
+.melt{--m:130px;position:relative;isolation:isolate}
+.melt::before{content:"";position:absolute;z-index:-1;inset:calc(var(--m)*-1) 0 0;background:var(--bg);-webkit-mask:linear-gradient(#0000,#0001 calc(var(--m)*.15),#0004 calc(var(--m)*.35),#0008 calc(var(--m)*.5),#000b calc(var(--m)*.65),#000e calc(var(--m)*.85),#000 var(--m));mask:linear-gradient(#0000,#0001 calc(var(--m)*.15),#0004 calc(var(--m)*.35),#0008 calc(var(--m)*.5),#000b calc(var(--m)*.65),#000e calc(var(--m)*.85),#000 var(--m));pointer-events:none}
+.bar{padding-bottom:128px}
+.tunes{--bg:linear-gradient(100deg,#5b2730,#6a3350 45%,#3d3a78);z-index:5;padding:26px 0 132px}
 .tunes .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:36px;align-items:center}
 .tunes h2{margin:0 0 8px;font-size:32px;line-height:1.1;font-weight:600}.tunes p{margin:0 0 20px;max-width:46ch}
 .doors{display:flex;flex-wrap:wrap;gap:12px}
 .doors a{display:flex;align-items:center;min-height:48px;padding:9px 20px;border:3px solid var(--ink);border-radius:14px;background:#c8d600;box-shadow:inset 0 -5px #96a200;color:#141604;font-weight:600;text-decoration:none}
 .doors a+a+a{background:#ffb547;box-shadow:inset 0 -5px #d18a24;color:#2a1605}.doors a:nth-child(2){background:#f7a3cb;box-shadow:inset 0 -5px #d77aa9;color:#2a0719}
-.pair{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:center}.pair .deck{rotate:-3deg}.pair .arc{rotate:3deg}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:center}.pair .deck{rotate:-3deg}.pair .arc{rotate:3deg}.pair .art svg{position:absolute;inset:0;width:100%;height:100%}
 .tunes:hover .arc .disc,.tunes:hover .deck .art{animation-play-state:running}.tunes:hover .deck .arm{transform:rotate(24deg)}
 @media(max-width:760px){.tunes .in{grid-template-columns:minmax(0,1fr)}.pair{order:-1}}
 </style>
-<section class="tunes"><div class="in"><div>
+<section class="tunes melt"><div class="in"><div>
  <h2>Step into the Music Room</h2>
  <p>Official songs from Zenless Zone Zero and Neverness to Everness, played on a record player or an Arc. Play one game, mix both, or save your favourites.</p>
  <div class="doors"><a href="music/#zzz">Play ZZZ songs</a><a href="music/#nte">Play NTE songs</a><a href="music/#mix">Mix both</a></div>
 </div><div class="pair" aria-hidden="true">
- <span class="deck" data-finish="classic"><img class="sticker" src="assets/matcha-mini.webp" alt=""><span class="platter"><span class="art"><img src="assets/galaxy.webp" alt="" loading="lazy"></span><span class="shine"></span><span class="spindle"></span></span><span class="arm"></span><span class="pivot"></span><span class="led"></span></span>
- <span class="arc"><img class="disc" src="assets/arc-player/disc-liquid.svg" alt=""><img src="assets/arc-player/hub.svg" alt=""><img src="assets/arc-player/case.svg" alt=""><span class="art"><img src="assets/galaxy.webp" alt="" loading="lazy"></span></span>
+ <span class="deck" data-finish="classic"><img class="sticker" src="assets/matcha-mini.webp" alt=""><span class="platter"><span class="art"><img src="assets/galaxy.webp" alt="" loading="lazy"><svg viewBox="0 0 200 200" aria-hidden="true"><g stroke="#24110e" stroke-width="3" stroke-linejoin="round"><g transform="translate(116 28) rotate(-22) scale(.8)"><path d="m-15-8 15-8 15 8V9L0 17-15 9Z" fill="#fff6e4"/><path d="m0 0 15-8V9L0 17Z" fill="#d9bb95"/><path d="m-15-8 15 8 15-8" fill="none"/></g><g transform="translate(150 62) rotate(16)"><path d="m-15-8 15-8 15 8V9L0 17-15 9Z" fill="#fff6e4"/><path d="m0 0 15-8V9L0 17Z" fill="#d9bb95"/><path d="m-15-8 15 8 15-8" fill="none"/></g><g transform="translate(160 112)"><path d="M-12 13q-2-22 24-26 2 24-24 26Z" fill="#8fc05c"/><path d="M-12 13q8-12 17-19" fill="none" stroke-width="2"/></g><g transform="translate(44 142) rotate(150) scale(.85)"><path d="M-12 13q-2-22 24-26 2 24-24 26Z" fill="#8fc05c"/><path d="M-12 13q8-12 17-19" fill="none" stroke-width="2"/></g></g></svg></span><span class="shine"></span><span class="spindle"></span></span><span class="arm"></span><span class="pivot"></span><span class="led"></span></span>
+ <span class="arc"><img class="disc" src="assets/arc-player/disc-liquid.svg" alt=""><img src="assets/arc-player/hub.svg" alt=""><img src="assets/arc-player/case.svg" alt=""><span class="art"><img src="assets/galaxy.webp" alt="" loading="lazy"><svg viewBox="0 0 200 200" aria-hidden="true"><g stroke="#24110e" stroke-width="3" stroke-linejoin="round"><g transform="translate(116 28) rotate(-22) scale(.8)"><path d="m-15-8 15-8 15 8V9L0 17-15 9Z" fill="#fff6e4"/><path d="m0 0 15-8V9L0 17Z" fill="#d9bb95"/><path d="m-15-8 15 8 15-8" fill="none"/></g><g transform="translate(150 62) rotate(16)"><path d="m-15-8 15-8 15 8V9L0 17-15 9Z" fill="#fff6e4"/><path d="m0 0 15-8V9L0 17Z" fill="#d9bb95"/><path d="m-15-8 15 8 15-8" fill="none"/></g><g transform="translate(160 112)"><path d="M-12 13q-2-22 24-26 2 24-24 26Z" fill="#8fc05c"/><path d="M-12 13q8-12 17-19" fill="none" stroke-width="2"/></g><g transform="translate(44 142) rotate(150) scale(.85)"><path d="M-12 13q-2-22 24-26 2 24-24 26Z" fill="#8fc05c"/><path d="M-12 13q8-12 17-19" fill="none" stroke-width="2"/></g></g></svg></span></span>
 </div></div></section>
 
 
 <style>
-.crew{background:#cfe89b;color:#1f2f10;padding:44px 0 0}
+.crew{--bg:#cfe89b;z-index:6;color:#1f2f10;padding:30px 0 0}
 .crew .in{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:28px;align-items:end}
 .crew h2{margin:0 0 6px;font-size:32px;line-height:1.1;font-weight:600}.crew p{margin:0 0 18px;max-width:52ch}
-.links{display:flex;flex-wrap:wrap;gap:10px;padding-bottom:44px}
+.links{display:flex;flex-wrap:wrap;gap:10px;padding-bottom:92px}
 .links a{display:flex;align-items:center;gap:9px;min-height:46px;padding:8px 18px;border-radius:99px;background:#1f2f10;color:#f3ffe4;text-decoration:none;font-weight:500}
 .links a:hover{background:#38541d}.links svg{width:19px;height:19px;flex:none}
-.peek{height:150px;clip-path:inset(-60px -40px 0)}.peek>div{position:relative;width:210px;margin:auto;rotate:12deg}.peek img{position:relative;display:block;width:100%;height:auto}
+.peek{height:190px;clip-path:inset(-60px -40px 0)}.peek>div{position:relative;width:210px;margin:auto;rotate:12deg}.peek img{position:relative;display:block;width:100%;height:auto}
+footer.melt{--m:76px;--bg:var(--space);z-index:7}
 footer{padding:28px 0 36px;font-size:14px;color:var(--soft)}footer p{margin:0 0 8px;max-width:95ch}
-@media(max-width:640px){.crew .in{grid-template-columns:minmax(0,1fr);gap:0}.peek{height:130px}.peek>div{width:180px;margin-right:12px}.links{padding-bottom:18px}}
+@media(max-width:640px){.crew .in{grid-template-columns:minmax(0,1fr);gap:0}.peek{height:172px}.peek>div{width:180px;margin-right:12px}.links{padding-bottom:24px}}
 </style>
-<section class="crew"><div class="in"><div>
+<section class="crew melt"><div class="in"><div>
  <h2>Hang out with the crew</h2>
  <p>Updates, team ideas and the siblings' adventures. These are the café's own fan-run channels, not official game accounts.</p>
  <div class="links">
@@ -184,7 +189,7 @@ footer{padding:28px 0 36px;font-size:14px;color:var(--soft)}footer p{margin:0 0 
  </div></div>
  <div class="peek"><div><svg class="tails" viewBox="0 0 360 347" aria-hidden="true"></svg><img src="assets/matcha-body-wink.webp" alt="Matcha peeking over the edge and winking" width="360" height="347"></div></div>
 </div></section>
-<footer><div class="in">
+<footer class="melt"><div class="in">
  <p>Unofficial fan project. Not affiliated with, endorsed by or sponsored by Hotta Studio, Perfect World Games, HoYoverse, Elementa or Silver Studio. Game names belong to their owners.</p>
  <p>Cortado and Matcha © 2026 SilverStarNeo. Their artwork is licensed <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a>: share it unchanged, with credit, for non-commercial use. <a href="https://github.com/SilverneoStar/silverneostar.github.io/blob/main/LICENSE-ARTWORK.md#fan-art-is-welcome">Fan art is welcome</a> too.</p>
 </div></footer>

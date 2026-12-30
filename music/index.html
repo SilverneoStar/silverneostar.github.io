@@ -30,7 +30,7 @@ body{--hot:#c8d600;--low:#96a200;--on:#141604;--wall:linear-gradient(100deg,#6b2
 body[data-room=nte]{--hot:#f7a3cb;--low:#d77aa9;--on:#2a0719;--wall:linear-gradient(100deg,#8f5a9c,#5c4a92 50%,#33408a);--panel:#271f45}
 body[data-room=mix]{--hot:#ffb547;--low:#d18a24;--on:#2a1605;--wall:linear-gradient(100deg,#6b2a31,#5c3f7c 50%,#33408a);--panel:#261d3b}
 body[data-room=favs]{--hot:#ff9a8f;--low:#d4635c;--on:#2c0a08;--wall:linear-gradient(100deg,#7a2f45,#53305f 50%,#2d3a63);--panel:#2a1c36}
-.top{position:relative;overflow:clip;text-align:center;padding-bottom:26px;background:
+.top{position:relative;overflow:clip;text-align:center;padding-bottom:108px;background:
  radial-gradient(1.5px 1.5px at 12% 22%,#fff,#0000),radial-gradient(1px 1px at 31% 64%,#ffe3b8,#0000),radial-gradient(2px 2px at 47% 14%,#fff,#0000),radial-gradient(1px 1px at 66% 36%,#fff,#0000),radial-gradient(1.5px 1.5px at 83% 71%,#ffe3b8,#0000),radial-gradient(1px 1px at 92% 18%,#fff,#0000),radial-gradient(48% 70% at 74% 62%,#d9788c80,#0000),radial-gradient(40% 60% at 98% 20%,#3f9a9c80,#0000),radial-gradient(45% 55% at 20% 105%,#4f7f7a80,#0000),linear-gradient(#161a33,#2b2a55 60%,#5a3f6b);background-size:310px 270px,230px 330px,410px 350px,270px 210px,350px 290px,190px 230px,auto,auto,auto,auto}
 .lamps{position:absolute;inset:0 0 auto;width:100%;height:92px;overflow:visible;pointer-events:none}
 .sign{position:relative;display:inline-block;margin:34px 0 24px;padding:14px 30px 16px;border:3px solid var(--ink);border-radius:16px;background:repeating-linear-gradient(2deg,#0000 0 9px,#5a321d33 9px 10.5px),linear-gradient(#b57a4c,#8f5835);box-shadow:inset 0 3px #dba876,inset 0 -6px #6d3f26,0 10px 24px #0c0506aa;font:500 clamp(17px,1.8vw,21px)/1.2 Fredoka,sans-serif;color:#ffe9c9;text-align:center}
@@ -56,7 +56,9 @@ button,select,input{font:inherit;color:inherit}
  <div><div class="seg" id="favGame" role="group" aria-label="Favourites from" hidden><button data-v="both">Both games</button><button data-v="zzz">ZZZ only</button><button data-v="nte">NTE only</button></div></div>
 </header>
 <style>
-.room{background:var(--wall)}
+.melt{--m:104px;position:relative;isolation:isolate}
+.melt::before{content:"";position:absolute;z-index:-1;inset:calc(var(--m)*-1) 0 0;background:var(--bg);-webkit-mask:linear-gradient(#0000,#0001 calc(var(--m)*.15),#0004 calc(var(--m)*.35),#0008 calc(var(--m)*.5),#000b calc(var(--m)*.65),#000e calc(var(--m)*.85),#000 var(--m));mask:linear-gradient(#0000,#0001 calc(var(--m)*.15),#0004 calc(var(--m)*.35),#0008 calc(var(--m)*.5),#000b calc(var(--m)*.65),#000e calc(var(--m)*.85),#000 var(--m));pointer-events:none}
+.room{--bg:var(--wall);padding-bottom:70px}.room .in{padding-top:10px!important}
 .room .in{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:22px 34px;grid-template-rows:auto 1fr;padding-block:30px 40px;align-items:start}
 .stage{position:relative;display:grid;place-items:end center;height:clamp(320px,36vw,455px);padding-bottom:46px;isolation:isolate}
 .stage::after{content:"";position:absolute;z-index:-1;left:0;right:0;bottom:0;height:62px;border:3px solid var(--ink);border-radius:10px;background:repeating-linear-gradient(90deg,#0000 0 150px,#5a321d 150px 153px),linear-gradient(#e0b184 0 8px,#b57a4c 8px 44px,#8a5533 44px)}
@@ -94,7 +96,7 @@ input[type=range]{width:100%;height:28px;margin:0;accent-color:var(--hot);cursor
 .looks{grid-column:1;display:flex;flex-wrap:wrap;gap:12px 28px}.looks>div{display:grid;gap:6px}.looks span.l{font-size:14px;color:var(--soft)}
 @media(max-width:900px){.room .in{grid-template-columns:minmax(0,1fr);grid-template-rows:none;gap:22px;padding-block:18px 30px}.panel,.looks{grid-column:1;grid-row:auto}.stage{height:clamp(300px,82vw,500px)}.machine{width:min(70%,400px);margin-bottom:26px}.pal{width:25%;bottom:14px}#pm{width:24%;bottom:20px}}
 </style>
-<main id="room" class="room"><div class="in">
+<main id="room" class="room melt"><div class="in">
  <section class="stage" aria-label="Player">
   <div class="beat" id="beat" aria-hidden="true"></div>
   <div class="machine" id="machine" aria-hidden="true"></div>
@@ -123,7 +125,7 @@ input[type=range]{width:100%;height:28px;margin:0;accent-color:var(--hot);cursor
  </div>
 </div></main>
 <style>
-.list{padding:38px 0 50px}.list h2{margin:0 0 4px;font-size:29px;line-height:1.15;font-weight:600}.list p.n{margin:0 0 16px;color:var(--soft)}
+.list{--bg:var(--space);padding:20px 0 50px}.list h2{margin:0 0 4px;font-size:29px;line-height:1.15;font-weight:600}.list p.n{margin:0 0 16px;color:var(--soft)}
 .find{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:18px}.find input{flex:1 1 240px;min-height:48px;padding:8px 18px;border:2px solid #fff4;border-radius:99px;background:#0004;font-size:16px}
 .albums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 18px;align-items:start}
 details{border:2px solid #fff2;border-radius:16px;background:#ffffff0d;overflow:hidden}details.cur{border-color:var(--hot)}
@@ -137,7 +139,7 @@ ol i{flex:none;width:1.8em;font-style:normal;font-size:14px;opacity:.7}ol small{
 footer{padding:0 0 38px;font-size:14px;color:var(--soft)}footer p{margin:0 0 8px;max-width:95ch}
 @media(max-width:760px){.albums{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="list"><div class="in">
+<section class="list melt"><div class="in">
  <h2 id="lh">Songs</h2><p class="n" id="count"></p>
  <div class="find"><input type="search" id="find" placeholder="Find a song or album" aria-label="Find a song or album"><div class="seg" id="vers" role="group" aria-label="Versions"><button data-v="all" aria-pressed="true">All</button><button data-v="main" aria-pressed="false">Main versions</button><button data-v="inst" aria-pressed="false">Instrumentals</button><button data-v="hidden" id="hidB" aria-pressed="false">Hidden (0)</button></div></div>
  <div class="albums" id="albums"></div>
