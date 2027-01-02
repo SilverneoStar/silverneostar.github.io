@@ -20,6 +20,8 @@ One static page, `index.html`, with its pictures in `assets/`. There is no build
 
 `music/` is the Music Room. It plays the official songs in the ZZZ and NTE team builders' own lists (`music/playlist.txt` on each site), so a song added there shows up here too; albums marked `fan upload` are left out, and so are the songs in `NOT_OFFICIAL` in `music/room.js`.
 
+The beat styles and the song finder come from the builders' Tea Rooms: `tools/build-beat.sh` rebuilds `assets/beat.js`, `assets/beat.css` and `assets/song-people.js` from the ZZZ builder. Characters are read from each builder's `music/people.json`. Favourite and hidden songs (`cafe-music-songs`) are shared with both Tea Rooms.
+
 The site remembers the last builder a visitor opened (`cafe-hub-last`) and their Music Room settings (`cafe-music-room`) and favourite and hidden songs (`cafe-music-songs`), and the calendar's games, server and ticks (`cafe-calendar`), in their own browser. The team builders share the same browser storage because they share the same address, so these pages must never clear or change any other key.
 
 ## Legal

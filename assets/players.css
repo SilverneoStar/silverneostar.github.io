@@ -23,6 +23,9 @@
 .deck[data-finish=wood]{--a:#f6c36a;--b:#8a5522;--led:#ffb347;background:radial-gradient(120% 80% at 30% 0,#ffe6be33,#0000 60%),repeating-linear-gradient(93deg,#0000001f 0 1px,#0000 1px 7px,#ffd2a012 7px 9px,#0000 9px 15px),linear-gradient(#7a4b2f,#4a2b19 55%,#3a2113)}
 .deck[data-finish=urban]{--a:#e9e4d9;--b:#a9a396;--led:#c8f000;background:repeating-linear-gradient(-45deg,#ec7a2c 0 9px,#f1ede4 9px 18px) bottom/100% 4.5% no-repeat,radial-gradient(circle,#ffffff0d 1px,#0000 1.4px) 0 0/6px 6px,linear-gradient(#55575b,#36383b 60%,#2a2b2e)}
 .deck[data-finish=urban] .arm::after{background:linear-gradient(#f6923f,#c95a17)}.deck[data-finish=urban] .led{bottom:9%}
+.deck[data-finish=ep]{--a:#d9dde5;--b:#8e939e;--led:#3d7bff;background:linear-gradient(#2f5bff,#2f5bff) left 0 bottom 12%/100% 1.6% no-repeat,linear-gradient(#45474e,#2e3036) bottom/100% 12% no-repeat,radial-gradient(90% 70% at 85% 10%,#cde1ffd9,#0000 60%),radial-gradient(80% 70% at 15% 75%,#ded0fabf,#0000 65%),linear-gradient(115deg,#f6f7fb,#e2e8f8 30%,#ece4f8 55%,#dceef9 78%,#f5f6fb)}
+.deck[data-finish=ep] .platter{background:radial-gradient(circle,#1b1c20 62%,#111215 63%)}.deck[data-finish=ep] .sticker{z-index:1;left:.5%;top:auto;bottom:1.5%;width:15%;rotate:6deg}.deck[data-finish=ep] .led{left:80%;bottom:3.5%}
+.deck .chibis{position:absolute;right:1%;top:24%;bottom:13.5%;width:14%;display:flex;flex-direction:column;justify-content:flex-end}.deck .chibis img{width:100%;max-height:33%;object-fit:contain;filter:drop-shadow(0 1px 1.5px #0008)}.deck[data-finish=ep]:is(*) :is(.arm,.pivot){z-index:2}
 .playing .arc .disc,.playing .deck .art{animation-play-state:running}
 .playing .deck .arm{transform:rotate(24deg)}
 .playing .deck .led{background:radial-gradient(circle at 36% 28%,#fff,#0000 45%),var(--led);box-shadow:0 0 0 2px #111,0 0 0 3.5px var(--a),0 0 12px var(--led)}

@@ -13,16 +13,20 @@ const ROOMS = {
 };
 const GAMES = ['zzz', 'nte'];
 const STYLES = {
-  deck: [['classic', 'Classic'], ['wood', 'Wood & copper'], ['urban', 'Urban']],
+  deck: [['classic', 'Classic'], ['wood', 'Wood & copper'], ['urban', 'Urban'], ['ep', 'Sunchaser']],
   arc: [['auto', 'Changes each song'], ['liquid', 'Liquid'], ['plasma', 'Plasma'], ['condensate', 'Condensate'], ['solid', 'Solid'], ['gas', 'Gas']],
 };
 const DISCS = ['liquid', 'plasma', 'condensate', 'solid', 'gas'];
+// The beat behind the music: the café's own bars, or one of the builders' strips (assets/beat.js, loaded when picked).
+const VIZ = [['cafe', 'Café bars'], ['bars', 'Bars'], ['pulse', 'Pulse line'], ['wave', 'Wave'], ['ripples', 'Ripples'], ['bloom', 'Bloom'], ['embers', 'Embers'], ['led', 'LED'], ['curve', 'Curve'], ['radial', 'Ring'], ['brush', 'Brush'], ['globe', 'Crystal ball'], ['star', 'Starlight']];
+const BARS = [['classic', 'Classic'], ['neon', 'Neon'], ['digital', 'Digital'], ['y2k', 'Y2K'], ['rainbow', 'Galaxy'], ['elements', 'Elements'], ['illusion', 'Illusion'], ['sunbringer', 'Sunchaser'], ['lacrimosa', 'Lacrimosa'], ['frost', 'Frost'], ['honed-edge', 'Honed Edge'], ['auric-ink', 'Auric Ink'], ['lumiflux', 'Lumiflux'], ['starlight-knight', 'Starlight']];
 const PLAY = 'M8 5v14l11-7z', PAUSE = 'M7 5h4v14H7zM13 5h4v14h-4z';
 
 // Remembered in this browser. These are the only two keys the page writes: the team
-// builders keep their saved teams in the same storage.
+// builders keep their saved teams in the same storage. Favourites and hidden songs
+// (PICKS) are shared with the builders' Tea Rooms (lib/songPicks.js there).
 const KEY = 'cafe-music-room', PICKS = 'cafe-music-songs';
-let set = { room: 'zzz', player: {}, deck: 'classic', arc: 'auto', vol: 70, shuffle: false, mixShuffle: true, favGame: 'both' };
+let set = { room: 'zzz', player: {}, deck: 'classic', arc: 'auto', vol: 70, shuffle: false, mixShuffle: true, favGame: 'both', muted: false, viz: 'cafe', bars: 'classic', moves: 'dance', wide: false, awake: false, order: '', tempo: {}, moods: {} };
 try { set = { ...set, ...JSON.parse(localStorage.getItem(KEY) || '{}') }; } catch { /* start fresh */ }
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(set)); } catch { /* not kept: fine */ } };
 
@@ -91,6 +95,58 @@ function base() {
   if (room === 'mix') return all.sort((a, b) => (b.date || '0').localeCompare(a.date || '0'));
   return all.filter((s) => picks.favs.includes(s.id) && (set.favGame === 'both' || s.game === set.favGame));
 }
+/** What plays: the room's songs, less the hidden ones, for the character, version or faction picked, in the order picked. */
+function pool(hidden = false) {
+  const list = base().filter((s) => picks.hidden.includes(s.id) === hidden && SIFT.every(([k]) => !sift[k] || tagsOf(s)[k].includes(sift[k])));
+  const o = set.order;
+  if (!o) return list;
+  const byName = (a, b) => a.localeCompare(b, undefined, { sensitivity: 'base', numeric: true });
+  const key = (s) => (room === 'favs' ? s.name : s.album);
+  const at = new Map(list.map((s, i) => [s, i]));
+  return list.sort((a, b) => (o === 'az' ? byName(key(a), key(b)) : o === 'za' ? byName(key(b), key(a)) : (o === 'new' ? -1 : 1) * (a.date || '').localeCompare(b.date || '')) || at.get(a) - at.get(b));
+}
+
+/* ---------- Finding songs by character, version or faction ---------- */
+// Each builder publishes its characters (music/people.json); song-people.js matches them to songs.
+const SIFT = [['people', 'byPeople', 'Everyone'], ['versions', 'byVersions', 'All versions'], ['factions', 'byFactions', 'All factions']];
+const NO_TAGS = { people: [], versions: [], factions: [] };
+const sift = {}, taggers = {}, tagged = new Map();
+function tagsOf(s) {
+  if (!taggers[s.game]) return NO_TAGS;
+  if (!tagged.has(s)) tagged.set(s, taggers[s.game](s));
+  const t = tagged.get(s);
+  // With both games together, a version needs its game's name.
+  return both() && t.versions.length ? { ...t, versions: t.versions.map((v) => `${s.game.toUpperCase()} ${v}`) } : t;
+}
+let countTags;
+async function getPeople(g) {
+  try {
+    const [lib, r] = await Promise.all([import('../assets/song-people.js'), fetch(ROOMS[g].list.replace('playlist.txt', 'people.json'))]);
+    if (!r.ok) return;
+    countTags = lib.countTags;
+    taggers[g] = lib.songTagger(await r.json());
+    drawSift();
+  } catch { /* the pickers stay hidden; everything else works */ }
+}
+function drawSift() {
+  $('order').value = set.order;
+  for (const [k, id, all] of SIFT) {
+    const box = $(id), pickE = box.querySelector('select'), rows = countTags ? countTags(base(), tagsOf, k) : [];
+    if (sift[k] && !rows.some(([v]) => v === sift[k])) sift[k] = '';
+    box.hidden = !rows.length;
+    pickE.replaceChildren(new Option(all, ''), ...rows.map(([v, n]) => new Option(`${v} (${n})`, v)));
+    pickE.value = sift[k] ?? '';
+  }
+}
+/** The list changed: redraw it, and if the song on is no longer in it, get the first one ready. */
+function resift() {
+  songs = pool();
+  past = [];
+  drawList();
+  if (songs.includes(song())) { spot = songs.indexOf(song()); markSong(); } else if (!playing) load(songs[0], false);
+}
+for (const [k, id] of SIFT) $(id).querySelector('select').onchange = (e) => { sift[k] = e.target.value; resift(); };
+$('order').onchange = (e) => { set.order = e.target.value; save(); resift(); };
 const note = (t) => { $('note').textContent = t; };
 
 /* ---------- The players ---------- */
@@ -115,7 +171,7 @@ function drawCover() {
 function drawMachine() {
   const A = '../assets/';
   if (kind() === 'deck') {
-    $('machine').innerHTML = `<span class="deck" data-finish="${set.deck}"><img class="sticker" src="${A}${set.deck === 'wood' ? 'leaf' : 'matcha-mini'}.webp" alt=""><span class="platter"><span class="art"></span><span class="shine"></span><span class="spindle"></span></span><span class="arm"></span><span class="pivot"></span><span class="led"></span></span>`;
+    $('machine').innerHTML = `<span class="deck" data-finish="${set.deck}"><img class="sticker" src="${set.deck === 'ep' ? `${SITE}zzz-team-builder/stickers/sleepwalkerboo` : A + (set.deck === 'wood' ? 'leaf' : 'matcha-mini')}.webp" alt="">${set.deck === 'ep' ? `<span class="chibis">${['dracaene', 'lindverne', 'eldreda'].map((n) => `<img src="${SITE}zzz-team-builder/stickers/sunbringer-${n}.webp" alt="">`).join('')}</span>` : ''}<span class="platter"><span class="art"></span><span class="shine"></span><span class="spindle"></span></span><span class="arm"></span><span class="pivot"></span><span class="led"></span></span>`;
   } else {
     const disc = set.arc === 'auto' ? DISCS[Math.max(0, spot) % DISCS.length] : set.arc;
     $('machine').innerHTML = `<span class="arc"><img class="disc" src="${A}arc-player/disc-${disc}.svg" alt=""><img src="${A}arc-player/hub.svg" alt=""><img src="${A}arc-player/case.svg" alt=""><span class="art"></span></span>`;
@@ -150,8 +206,7 @@ function drawSong() {
     $('title').textContent = 'No favourites here yet';
     $('album').textContent = 'Tap the heart on any song in the other rooms.';
   } else { $('title').textContent = 'No songs here yet'; $('album').textContent = ''; }
-  // The page can't hear YouTube's sound, so the beat follows the song's listed tempo, or an easy 96.
-  $('room').style.setProperty('--beat', `${60 / (s?.bpm ?? 96)}s`);
+  drawBeat();
   if (look() === 'match' && !$('machine').querySelector(`.${kind()}`)) { drawLooks(); drawMachine(); }
   else if (kind() === 'arc' && set.arc === 'auto') drawMachine();
   else drawCover();
@@ -170,6 +225,7 @@ function drawState() {
   $('room').classList.toggle('playing', playing);
   $('play').setAttribute('aria-label', playing ? 'Pause' : 'Play');
   $('play').querySelector('path').setAttribute('d', playing ? PAUSE : PLAY);
+  tellBeat(); stayAwake();
   $('pm').querySelector('img').src = `../assets/matcha-body-${playing ? 'happy' : 'neutral'}.webp`;
 }
 
@@ -224,7 +280,7 @@ window.onYouTubeIframeAPIReady = () => {
     host: 'https://www.youtube-nocookie.com', width: '100%', height: '100%',
     playerVars: { playsinline: 1, rel: 0 },
     events: {
-      onReady: () => { ready = true; player.setVolume(set.vol); load(song(), false); },
+      onReady: () => { ready = true; setVolume(); load(song(), false); },
       onStateChange: ({ data }) => {
         const S = YT.PlayerState;
         if (data === S.PLAYING) { skips = 0; note(''); }
@@ -248,11 +304,19 @@ api.src = 'https://www.youtube.com/iframe_api';
 api.onerror = () => note('YouTube couldn’t be reached. Check your connection or ad blocker, then reload the page.');
 document.head.append(api);
 
+const AD = 'YouTube is playing an ad or still loading. Your song starts right after; the room can’t skip ads.';
+let still = 0, lastT = -1;
 setInterval(() => {
   if (!ready || !song()) return;
   const d = player.getDuration?.() || 0, t = player.getCurrentTime?.() || 0;
   const v = player.getVideoData?.();
   if (song()?.list && v?.video_id && v.video_id !== videoNow) { videoNow = v.video_id; $('title').textContent = v.title || song().name; drawCover(); }
+  // Playing, but the song's clock isn't moving: YouTube is showing an ad or still loading.
+  const S = player.getPlayerState?.();
+  still = (S === 1 || S === 3) && Math.abs(t - lastT) < 0.05 ? still + 1 : 0;
+  lastT = t;
+  if (still === 5) note(AD);
+  else if (!still && $('note').textContent === AD) note('');
   if (dragging) return;
   $('seek').value = d ? (t / d) * 1000 : 0;
   $('now').textContent = clock(t); $('len').textContent = clock(d);
@@ -266,12 +330,128 @@ $('shuffle').onclick = () => { const k = shuffleKey(); set[k] = !set[k]; save();
 $('repeat').onclick = () => { repeat = !repeat; $('repeat').setAttribute('aria-pressed', repeat); };
 $('seek').oninput = () => { dragging = true; if (ready) $('now').textContent = clock(($('seek').value / 1000) * (player.getDuration?.() || 0)); };
 $('seek').onchange = () => { dragging = false; if (ready) player.seekTo(($('seek').value / 1000) * (player.getDuration?.() || 0), true); };
-$('vol').oninput = () => { set.vol = +$('vol').value; save(); if (ready) { player.unMute?.(); player.setVolume(set.vol); } };
+const LOUD = 'M4 9v6h4l5 4V5L8 9zM16.500 12a4.500 4.500 0 0 0-2.500-4v8a4.500 4.500 0 0 0 2.500-4zM14 3.200v2.100a7 7 0 0 1 0 13.400v2.100a9 9 0 0 0 0-17.600z';
+const QUIET = 'M4 9v6h4l5 4V5L8 9zM16 9.400 17.400 8l2.100 2.100L21.600 8 23 9.400l-2.100 2.100 2.100 2.100-1.400 1.400-2.100-2.100-2.100 2.100-1.400-1.400 2.100-2.100z';
+function setVolume() {
+  const off = set.muted || !set.vol;
+  $('vol').value = set.muted ? 0 : set.vol;
+  $('volN').textContent = off ? 'Off' : `${set.vol}%`;
+  $('mute').setAttribute('aria-pressed', set.muted);
+  $('mute').title = set.muted ? 'Unmute' : 'Mute';
+  $('mute').setAttribute('aria-label', $('mute').title);
+  $('mute').querySelector('path').setAttribute('d', off ? QUIET : LOUD);
+  if (!ready) return;
+  player.setVolume(set.vol);
+  if (off) player.mute?.(); else player.unMute?.();
+}
+$('vol').oninput = () => { set.vol = +$('vol').value; set.muted = false; save(); setVolume(); };
+$('mute').onclick = () => { set.muted = !set.muted; if (!set.muted && !set.vol) set.vol = 50; save(); setVolume(); };
+/** The start of the next album, or the one before (round to the other end). */
+function stepAlbum(dir) {
+  const starts = songs.filter((s, i) => !i || s.list || songs[i - 1].list || s.album !== songs[i - 1].album || s.game !== songs[i - 1].game);
+  if (starts.length < 2) return;
+  const here = songs.includes(song()) ? songs.indexOf(song()) : spot;
+  let k = starts.length - 1;
+  while (k > 0 && songs.indexOf(starts[k]) > here) k--;
+  if (song()) past.push(song());
+  load(starts[(k + dir + starts.length) % starts.length]);
+}
+$('nextA').onclick = () => stepAlbum(1);
+$('prevA').onclick = () => stepAlbum(-1);
+
+/* ---------- The beat ---------- */
+let beat = null, beatLib = null, listening = false;
+// The page can't hear YouTube's sound, so the beat follows what you tapped, the song's listed tempo, or an easy 96.
+const bpmOf = (s) => (s && set.tempo[s.id]) || s?.bpm || 96;
+const moodOf = (s) => (s && set.moods[s.id]) || (s && beatLib ? beatLib.guessMood(s) : 'steady');
+function drawBeat() {
+  const s = song(), tapped = s && set.tempo[s.id];
+  $('room').style.setProperty('--beat', `${60 / bpmOf(s)}s`);
+  $('bpm').textContent = `♩ ${bpmOf(s)} BPM${tapped ? ' (tapped)' : s?.bpm ? '' : ' (default)'}`;
+  $('tap').disabled = !s;
+  $('untap').hidden = !tapped;
+  const m = $('mood');
+  m.hidden = !s || !beat;
+  if (!m.hidden) m.textContent = `${beatLib.MOODS[moodOf(s)].label}${set.moods[s.id] ? '' : ' (guessed)'}`;
+  tellBeat();
+}
+function tellBeat() {
+  const strip = set.viz !== 'cafe' || listening;
+  $('strip').classList.toggle('is-playing', playing);
+  beat?.set({ viz: set.viz === 'cafe' ? 'bars' : set.viz, bars: set.bars, bpm: bpmOf(song()), playing: playing && strip, mood: moodOf(song()), listen: listening });
+}
+/** Shows the strip picked, loading its code and looks the first time. */
+async function showBeat() {
+  const strip = set.viz !== 'cafe' || listening;
+  $('viz').value = set.viz; $('bars').value = set.bars;
+  $('barsBox').hidden = !strip;
+  $('beat').hidden = strip;
+  $('strip').hidden = !strip;
+  if (strip && !beat) {
+    try {
+      const css = document.createElement('link');
+      css.rel = 'stylesheet'; css.href = '../assets/beat.css';
+      const styled = new Promise((ok, no) => { css.onload = ok; css.onerror = no; });
+      document.head.append(css);
+      [beatLib] = await Promise.all([import('../assets/beat.js'), styled]);
+      beat ??= beatLib.createBeat($('strip'));
+      beat.set({
+        progress: () => { const d = ready && player.getDuration?.(); return d ? Math.min(1, player.getCurrentTime() / d) : null; },
+        onMic: ({ error }) => { if (!error) return; $('listenNote').textContent = error; listening = $('listen').checked = false; setTimeout(showBeat); },
+      });
+    } catch {
+      set.viz = 'cafe'; listening = $('listen').checked = false;
+      note('That beat style didn’t load. Check your connection and try again.');
+      return showBeat();
+    }
+  }
+  drawBeat();
+}
+$('viz').replaceChildren(...VIZ.map(([v, l]) => new Option(l, v)));
+$('bars').replaceChildren(...BARS.map(([v, l]) => new Option(l, v)));
+$('viz').onchange = () => { set.viz = $('viz').value; save(); showBeat(); };
+$('bars').onchange = () => { set.bars = $('bars').value; save(); showBeat(); };
+$('listen').onchange = () => { listening = $('listen').checked; showBeat(); };
+$('mood').onclick = () => {
+  const s = song(), all = Object.keys(beatLib.MOODS), n = all[(all.indexOf(moodOf(s)) + 1) % all.length];
+  if (n === beatLib.guessMood(s)) delete set.moods[s.id]; else set.moods[s.id] = n;
+  save(); drawBeat();
+};
+let taps = [];
+$('tap').onclick = () => {
+  const s = song(), now = performance.now();
+  if (!s) return;
+  taps = [...taps.filter((t) => now - t < 2500), now];
+  if (taps.length < 4) return;
+  const v = Math.round((60000 * (taps.length - 1)) / (now - taps[0]));
+  if (v >= 40 && v <= 240) { set.tempo[s.id] = v; save(); drawBeat(); }
+};
+$('untap').onclick = () => { delete set.tempo[song()?.id]; taps = []; save(); drawBeat(); };
+
+/* ---------- Room settings ---------- */
+function drawSettings() {
+  $('room').dataset.moves = set.moves;
+  for (const b of $('moves').children) b.setAttribute('aria-pressed', b.dataset.v === set.moves);
+  $('room').toggleAttribute('data-wide', set.wide);
+  $('wide').checked = set.wide; $('awake').checked = set.awake;
+}
+for (const b of $('moves').children) b.onclick = () => { set.moves = b.dataset.v; save(); drawSettings(); };
+$('wide').onchange = () => { set.wide = $('wide').checked; save(); drawSettings(); };
+// Keeps the phone's screen on while music plays, where the browser can.
+$('awakeBox').hidden = !('wakeLock' in navigator);
+let lock = null;
+async function stayAwake() {
+  const on = set.awake && playing && document.visibilityState === 'visible';
+  if (on && (!lock || lock.released)) { try { lock = await navigator.wakeLock.request('screen'); if (!(set.awake && playing)) stayAwake(); } catch { lock = null; } }
+  else if (!on && lock) { lock.release().catch(() => {}); lock = null; }
+}
+$('awake').onchange = () => { set.awake = $('awake').checked; save(); stayAwake(); };
+document.addEventListener('visibilitychange', () => set.awake && stayAwake());
 
 /* ---------- Favourites and hidden songs ---------- */
 /** Rebuild the list after a change, leaving the current song alone unless it was hidden. */
 function refresh() {
-  songs = base().filter((s) => !picks.hidden.includes(s.id));
+  songs = pool();
   drawList();
   const s = song();
   if (s && picks.hidden.includes(s.id)) {
@@ -298,8 +478,8 @@ function hide(s, on = true) {
 $('fav').onclick = () => heart(song());
 $('hide').onclick = () => hide(song());
 for (const b of $('favGame').children) b.onclick = () => {
-  set.favGame = b.dataset.v; save(); drawFavGame();
-  songs = base().filter((s) => !picks.hidden.includes(s.id));
+  set.favGame = b.dataset.v; save(); drawFavGame(); drawSift();
+  songs = pool();
   drawList();
   if (songs.includes(song())) { spot = songs.indexOf(song()); markSong(); } else load(songs[0], playing);
 };
@@ -321,11 +501,11 @@ function drawList() {
   const shown = document.querySelectorAll('details'), open = new Set([...shown].filter((d) => d.open).map((d) => d.dataset.a));
   const known = new Set([...shown].map((d) => d.dataset.a));
   const q = $('find').value.trim().toLowerCase();
-  const all = base(), hiddenOnes = all.filter((s) => picks.hidden.includes(s.id)), off = versions === 'hidden';
+  const hiddenOnes = pool(true), off = versions === 'hidden';
   $('hidB').textContent = `Hidden (${hiddenOnes.length})`;
-  const pool = off ? hiddenOnes : songs, groups = new Map();
+  const from = off ? hiddenOnes : songs, groups = new Map();
   let n = 0;
-  for (const s of pool) {
+  for (const s of from) {
     if (!off && versions !== 'all' && (versions === 'inst') !== isInst(s)) continue;
     if (q && !`${s.name} ${s.album}`.toLowerCase().includes(q)) continue;
     n++;
@@ -336,10 +516,10 @@ function drawList() {
   $('lh').textContent = room === 'mix' ? 'Songs from both games' : room === 'favs' ? 'Your favourites' : `${ROOMS[room].name} songs`;
   const what = (k) => `${k} ${room === 'favs' ? 'favourite' : 'official song'}${k === 1 ? '' : 's'}`;
   $('count').textContent = off && !n && !q ? 'No hidden songs. Use the crossed-out eye next to a song to stop it from playing.'
-    : !pool.length ? (room === 'favs' ? 'Tap the heart on any song to add it here. Favourites are saved in this browser.' : 'Nothing to show.')
+    : !from.length ? (room === 'favs' ? 'Tap the heart on any song to add it here. Favourites are saved in this browser.' : 'Nothing to show.')
     : !n ? 'No songs match. Try another name.'
     : off ? `${n} hidden song${n === 1 ? '' : 's'}. These never play until you show them again.`
-    : n === pool.length ? what(n) + (room === 'favs' ? '' : ` in ${groups.size} albums`) : `${n} of ${pool.length} songs`;
+    : n === from.length ? what(n) + (room === 'favs' ? '' : ` in ${groups.size} albums`) : `${n} of ${from.length} songs`;
   $('albums').replaceChildren(...[...groups].map(([key, rows]) => {
     const d = el('details'), fav = room === 'favs', first = rows.find((s) => !s.list);
     d.dataset.a = key;
@@ -377,7 +557,12 @@ function drawList() {
       markSong();
     };
     d.ontoggle = () => d.open && fill();
-    d.append(sum, ol);
+    if (!off && !fav && rows.length > 1) {
+      const all = el('button', 'Play album', 'pa');
+      all.insertAdjacentHTML('afterbegin', icon(PLAY));
+      all.onclick = () => { if (song()) past.push(song()); load(rows[0]); if (!ready) note('Still connecting to YouTube…'); };
+      d.append(sum, all, ol);
+    } else d.append(sum, ol);
     if (d.open) fill();
     return d;
   }));
@@ -389,6 +574,7 @@ for (const b of $('vers').children) b.onclick = () => { versions = b.dataset.v; 
 /* ---------- Rooms ---------- */
 async function getList(g) {
   if (cache[g]) return;
+  getPeople(g);
   const r = await fetch(ROOMS[g].list);
   if (!r.ok) throw new Error(r.status);
   cache[g] = parse(await r.text()).map((s) => ({ ...s, game: g }));
@@ -404,6 +590,7 @@ async function enter(next) {
   for (const b of document.querySelectorAll('.rooms button')) b.setAttribute('aria-pressed', b.dataset.room === next);
   $('shuffle').setAttribute('aria-pressed', set[shuffleKey()]);
   note(''); $('find').value = ''; $('undo').hidden = true; past = [];
+  for (const [k] of SIFT) sift[k] = '';
   $('title').textContent = 'Loading songs…'; $('album').textContent = '';
   drawFavGame(); drawLooks();
   const want = both() ? GAMES : [next];
@@ -418,7 +605,8 @@ async function enter(next) {
     note('Check your connection, then reload the page.');
     return;
   }
-  songs = base().filter((s) => !picks.hidden.includes(s.id));
+  drawSift();
+  songs = pool();
   drawMachine();
   // Keep a playing song going if this room has it too.
   if (was && songs.includes(was)) { cur[next] = was; spot = songs.indexOf(was); drawList(); drawLooks(); drawMachine(); drawSong(); }
@@ -438,6 +626,10 @@ $('beat').innerHTML = Array.from({ length: 22 }, (_, i) => `<i style="--h:${Math
 const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
 for (const id of ['pc', 'pm']) $(id).onclick = () => !calm && $(id).animate([{ transform: 'none' }, { transform: 'scale(1.12,.86)', offset: 0.18 }, { transform: 'translateY(-24%) rotate(-9deg)', offset: 0.45 }, { transform: 'translateY(-10%) rotate(9deg)', offset: 0.68 }, { transform: 'scale(1.09,.9)', offset: 0.86 }, { transform: 'none' }], { duration: 750 });
 
-$('vol').value = set.vol;
+setVolume();
+drawSettings();
+showBeat();
+// A song hearted or hidden in another tab (the builders' Tea Rooms share the list).
+addEventListener('storage', (e) => { if (e.key === PICKS) { readPicks(); refresh(); } });
 enter(room);
 }
