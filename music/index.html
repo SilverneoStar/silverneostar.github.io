@@ -59,7 +59,8 @@ button,select,input{font:inherit;color:inherit}
 .melt{--m:104px;position:relative;isolation:isolate}
 .melt::before{content:"";position:absolute;z-index:-1;inset:calc(var(--m)*-1) 0 0;background:var(--bg);-webkit-mask:linear-gradient(#0000,#0001 calc(var(--m)*.15),#0004 calc(var(--m)*.35),#0008 calc(var(--m)*.5),#000b calc(var(--m)*.65),#000e calc(var(--m)*.85),#000 var(--m));mask:linear-gradient(#0000,#0001 calc(var(--m)*.15),#0004 calc(var(--m)*.35),#0008 calc(var(--m)*.5),#000b calc(var(--m)*.65),#000e calc(var(--m)*.85),#000 var(--m));pointer-events:none}
 .room{--bg:var(--wall);padding-bottom:70px}.room .in{padding-top:10px!important}
-.room .in{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:22px 34px;grid-template-rows:auto 1fr;padding-block:30px 40px;align-items:start}
+.room .in{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:22px 34px;padding-block:30px 40px;align-items:start}
+.main,.side{display:grid;gap:22px;align-content:start;min-width:0}
 .stage{position:relative;display:grid;place-items:end center;height:clamp(320px,36vw,455px);padding-bottom:46px;isolation:isolate}
 .stage::after{content:"";position:absolute;z-index:-1;left:0;right:0;bottom:0;height:62px;border:3px solid var(--ink);border-radius:10px;background:repeating-linear-gradient(90deg,#0000 0 150px,#5a321d 150px 153px),linear-gradient(#e0b184 0 8px,#b57a4c 8px 44px,#8a5533 44px)}
 .machine{width:min(60%,430px)}
@@ -77,7 +78,7 @@ button,select,input{font:inherit;color:inherit}
 .beat i{flex:1;height:calc(var(--h)*1%);border-radius:8px 8px 0 0;background:linear-gradient(var(--hot),#0000);opacity:.32;transform:scaleY(.12);transform-origin:bottom;transition:transform .5s}
 .playing .beat i{animation:pump calc(var(--beat)*2) ease-in-out infinite alternate;animation-delay:calc(var(--n)*-4*var(--beat))}
 @keyframes pump{from{transform:scaleY(1)}to{transform:scaleY(.4)}}
-.panel{grid-column:2;grid-row:1/3;padding:22px;border:3px solid var(--ink);border-radius:20px;background:var(--panel);box-shadow:0 14px 26px #0005}
+.panel{min-width:0;padding:22px;border:3px solid var(--ink);border-radius:20px;background:var(--panel);box-shadow:0 14px 26px #0005}
 .panel h2{margin:0;font-size:25px;line-height:1.2;font-weight:600;overflow-wrap:anywhere}.alb{margin:4px 0 14px;color:var(--soft)}
 .mine{float:right;display:flex;gap:4px;margin:-6px -8px 4px 10px}
 .ic{display:grid;place-items:center;flex:none;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:none;cursor:pointer}.ic:hover{background:#fff2}
@@ -104,19 +105,20 @@ select{min-height:44px;max-width:100%;padding:6px 12px;border:2px solid #fff3;bo
 .playing[data-moves=wobble] .pal .fig{animation:wob calc(var(--beat)*4) ease-in-out infinite}.playing[data-moves=wobble] #pm .fig{animation-delay:calc(var(--beat)*-2)}.room[data-moves=still] .pal .fig,.room[data-moves=still] .tail g{animation:none}
 @keyframes glow{from{transform:rotate(-42deg)}to{transform:rotate(42deg)}}@keyframes wob{0%,100%{transform:rotate(-3deg)}25%,75%{transform:translateY(-3px)}50%{transform:rotate(3deg)}}
 .note{margin:10px 0 0;font-size:14px;color:var(--soft)}.note:empty{display:none}
-#yt{margin-top:16px;aspect-ratio:16/9;min-height:200px;width:100%;overflow:hidden;border-radius:12px;background:#000}#yt iframe{display:block;width:100%;height:100%;border:0}
-.looks{grid-column:1;display:flex;flex-wrap:wrap;gap:12px 28px}.looks>div:not(#strip){display:grid;gap:6px;justify-items:start}.looks .l{font-size:14px;color:var(--soft)}
-@media(min-width:901px){.room[data-wide] .stage{grid-column:1/-1;height:clamp(420px,50vw,620px)}.room[data-wide] .machine{width:min(56%,600px)}.room[data-wide] .panel{grid-row:2}.room[data-wide] .pal{width:20%}}
-@media(max-width:900px){#wideBox{display:none}.room .in{grid-template-columns:minmax(0,1fr);grid-template-rows:none;gap:22px;padding-block:18px 30px}.panel,.looks{grid-column:1;grid-row:auto}.stage{height:clamp(300px,82vw,500px)}.machine{width:min(70%,400px);margin-bottom:26px}.pal{width:25%;bottom:14px}#pm{width:24%;bottom:20px}}
+#yt{margin-bottom:12px;aspect-ratio:16/9;min-height:200px;width:100%;overflow:hidden;border-radius:12px;background:#000}#yt iframe{display:block;width:100%;height:100%;border:0}
+.looks{display:flex;flex-wrap:wrap;gap:12px 28px}.looks>div:not(#strip){display:grid;gap:6px;justify-items:start}.looks .l{font-size:14px;color:var(--soft)}
+@media(min-width:901px){.room[data-wide] .main,.room[data-wide] .side{grid-column:1/-1}.room[data-wide] .bar{justify-self:center;width:min(100%,720px)}.room[data-wide] .side{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}.room[data-wide] .stage{height:clamp(420px,50vw,620px)}.room[data-wide] .machine{width:min(56%,600px)}.room[data-wide] .pal{width:20%}}
+@media(max-width:900px){#wideBox{display:none}.room .in{grid-template-columns:minmax(0,1fr);gap:22px;padding-block:18px 30px}.stage{height:clamp(300px,82vw,500px)}.machine{width:min(70%,400px);margin-bottom:26px}.pal{width:25%;bottom:14px}#pm{width:24%;bottom:20px}}
 </style>
 <main id="room" class="room melt"><div class="in">
+ <div class="main">
  <section class="stage" aria-label="Player">
   <div class="beat" id="beat" aria-hidden="true"></div>
   <div class="machine" id="machine" aria-hidden="true"></div>
   <button class="pal" id="pc" aria-label="Cortado"><span class="fig"><i class="gl l"></i><i class="gl r"></i><svg class="tail" viewBox="0 0 64 64" aria-hidden="true"><g fill="none"><path d="M42 50 Q59 55 63 45 Q66.500 35 60.500 26" stroke="#2B1D16" stroke-width="7.800" stroke-linecap="round" stroke-dasharray=".01 2.600"/><path d="M42 50 Q59 55 63 45 Q66.500 35 60.500 26" stroke="#2B1D16" stroke-width="6.800" stroke-linecap="round"/><path d="M42 50 Q59 55 63 45 Q66.500 35 60.500 26" stroke="#7A5238" stroke-width="5.200" stroke-linecap="round"/><path d="M42 50 Q59 55 63 45 Q66.500 35 60.500 26" stroke="#F3E3C8" stroke-width="5.200" stroke-dasharray="2.600 2.600"/></g></svg><img src="../assets/cortado.svg" alt="" width="256" height="256"><svg class="shades" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="sh" x2="0" y2="1"><stop stop-color="#5B3FA8"/><stop offset=".55" stop-color="#B24FA0"/><stop offset="1" stop-color="#F08A5D"/></linearGradient></defs><g stroke="#1A120D" stroke-width=".9" stroke-linejoin="round" fill="url(#sh)"><path d="M20.600 30.200H31V34q0 3.400-4 3.400h-2.600q-3.800 0-3.800-3.400Z"/><path d="M33 30.200h10.400V34q0 3.400-3.800 3.400H37q-4 0-4-3.400Z"/><path d="M31 31.200q1-.8 2 0" fill="none"/></g><path d="M22 31.400h2.600m9.800 0H37" stroke="#fff" stroke-width=".7" stroke-linecap="round" opacity=".7"/></svg></span></button>
   <button class="pal" id="pm" aria-label="Matcha"><span class="fig"><i class="gl l"></i><i class="gl r"></i><svg class="tails" viewBox="0 0 360 347" aria-hidden="true"></svg><img src="../assets/matcha-body-neutral.webp" alt="" width="360" height="347"></span></button>
  </section>
- <section class="panel" aria-label="Now playing">
+ <section class="panel bar" aria-label="Now playing">
   <div class="mine"><button class="ic heart" id="fav" aria-pressed="false" aria-label="Favourite this song" title="Favourite"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.500 4.200 12.700a4.900 4.900 0 0 1 6.900-6.900l.9.9.9-.9a4.900 4.900 0 0 1 6.900 6.900z"/></svg></button><button class="ic" id="hide" aria-label="Hide this song so it never plays" title="Hide, so it never plays"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.300 2 2 3.300l4 4C4 8.600 2.500 10.500 2 12c1.200 3.400 5 7 10 7 1.700 0 3.200-.4 4.600-1.100l4.100 4.100 1.300-1.300zM12 17c-2.800 0-5-2.200-5-5 0-.9.200-1.700.6-2.400l1.600 1.600a3 3 0 0 0 3.600 3.600l1.600 1.600c-.7.4-1.500.6-2.400.6zm0-12c-1.300 0-2.500.2-3.600.7l1.700 1.700A5 5 0 0 1 16.600 14l2.700 2.700c1.300-1.300 2.300-3 2.700-4.700-1.200-3.400-5-7-10-7z"/></svg></button></div>
   <h2 id="title" aria-live="polite">Loading songs…</h2><p class="alb" id="album">&nbsp;</p>
   <div class="seek"><span id="now">0:00</span><input type="range" id="seek" min="0" max="1000" value="0" aria-label="Position in the song"><span id="len">0:00</span></div>
@@ -130,10 +132,14 @@ select{min-height:44px;max-width:100%;padding:6px 12px;border:2px solid #fff3;bo
    <button id="repeat" aria-pressed="false" aria-label="Repeat this song" title="Repeat this song"><svg viewBox="0 0 24 24"><path d="M7 7h10v3l4-4-4-4v3H5v6h2zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2z"/></svg></button>
   </div>
   <div class="vol"><button class="ic" id="mute" aria-pressed="false" aria-label="Mute" title="Mute"><svg viewBox="0 0 24 24"><path d=""/></svg></button><input type="range" id="vol" min="0" max="100" value="70" aria-label="Volume"><span id="volN">70%</span></div>
-  <div class="tempo"><span id="bpm"></span><button id="mood" title="How lively the beat is for this song. Tap to change it." hidden></button><button id="tap" title="Tap 4 or more times in time with the music to set this song's beat">Tap the beat</button><button id="untap" hidden>Reset</button></div>
   <p class="undo" id="undo" role="status" hidden><span id="undoText"></span><button id="undoB">Undo</button></p>
-  <div id="yt"></div>
   <p class="note" id="note" role="status"></p>
+ </section>
+ </div>
+ <div class="side">
+ <section class="panel" aria-label="YouTube player and beat">
+  <div id="yt"></div>
+  <div class="tempo"><span id="bpm"></span><button id="mood" title="How lively the beat is for this song. Tap to change it." hidden></button><button id="tap" title="Tap 4 or more times in time with the music to set this song's beat">Tap the beat</button><button id="untap" hidden>Reset</button></div>
  </section>
  <div class="looks">
   <div><span class="l">Player</span><div class="seg" id="kinds" role="group" aria-label="Player"><button data-v="match" hidden>Match the song</button><button data-v="deck">Record player</button><button data-v="arc">Arc</button></div></div>
@@ -147,6 +153,7 @@ select{min-height:44px;max-width:100%;padding:6px 12px;border:2px solid #fff3;bo
    <label class="tick" id="awakeBox"><input type="checkbox" id="awake"> Keep the screen on while music plays <small>Your phone won't lock, so the music keeps going. Uses more battery.</small></label>
    <label class="tick"><input type="checkbox" id="listen"> Real bars from your microphone <small id="listenNote">The page can't hear YouTube, so this listens to your speakers. Nothing is recorded or sent anywhere. It won't pick up headphones.</small></label>
   </div></details>
+ </div>
  </div>
  <aside class="kind"><img src="../assets/matcha-body-wink.webp" alt="" width="60" height="58" loading="lazy"><p><b>A little note from Matcha:</b> I'm happy you're here! Music goes best alongside your day, not in place of it. Your studies, work, prayers, rest and the people around you come first, so pause me whenever they need you. And please keep it kind: headphones or a low volume around others.</p></aside>
 </div></main>
