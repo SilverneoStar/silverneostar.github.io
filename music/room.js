@@ -55,7 +55,7 @@ const NOT_OFFICIAL = new Set(['DgtuTSAkadA']); // Play on! (AmaLee Ver.)
 /** The official songs in a playlist file: "Name | link | tempo" lines under "[Album | tags]" headings. */
 function parse(text) {
   const songs = [];
-  let album = '', date = '', fan = false;
+  let album = '', date = '', fan = false, ost = false;
   for (const raw of text.split(/\r?\n/)) {
     const line = raw.trim();
     if (!line || line.startsWith('#')) continue;
@@ -64,6 +64,7 @@ function parse(text) {
       const [name, ...tags] = head[1].split('|').map((x) => x.trim());
       album = name;
       fan = tags.some((t) => /^(fan|ai\b)/i.test(t));
+      ost = tags.some((t) => /^game/i.test(t));
       date = tags.find((t) => /^\d{4}-\d{2}-\d{2}$/.test(t)) ?? '';
       continue;
     }
@@ -72,7 +73,7 @@ function parse(text) {
     const bpm = parts.length > 1 && /^\d{2,3}$/.test(parts.at(-1)) ? +parts.pop() : null;
     const link = parts.pop();
     const list = listId(link), id = list || videoId(link);
-    if (id && !NOT_OFFICIAL.has(id)) songs.push({ id, list, name: parts.join(' | ') || album, album, date, bpm: bpm >= 40 && bpm <= 240 ? bpm : null });
+    if (id && !NOT_OFFICIAL.has(id)) songs.push({ id, list, name: parts.join(' | ') || album, album, date, ost, bpm: bpm >= 40 && bpm <= 240 ? bpm : null });
   }
   return songs;
 }
@@ -82,7 +83,7 @@ const cur = {};        // each room's current song
 let past = [], spot = 0; // songs played, for Previous on shuffle; and the current song's place in the list
 const blocked = new Set();
 let room = ROOMS[location.hash.slice(1)] ? location.hash.slice(1) : ROOMS[set.room] ? set.room : 'zzz';
-let songs = [], player = null, ready = false, playing = false, repeat = false, skips = 0, dragging = false, versions = 'all';
+let songs = [], player = null, ready = false, playing = false, repeat = false, skips = 0, dragging = false, versions = 'all', plays = 'all';
 const song = () => cur[room];
 const look = () => set.player[room] ?? ROOMS[room].player;
 const kind = () => (look() === 'match' ? (song()?.game === 'nte' ? 'arc' : 'deck') : look());
@@ -95,9 +96,11 @@ function base() {
   if (room === 'mix') return all.sort((a, b) => (b.date || '0').localeCompare(a.date || '0'));
   return all.filter((s) => picks.favs.includes(s.id) && (set.favGame === 'both' || s.game === set.favGame));
 }
-/** What plays: the room's songs, less the hidden ones, for the character, version or faction picked, in the order picked. */
+// Songs without singing: instrumental versions, and the games' background music.
+const isInst = (s) => s.ost || /instrumental|伴奏|karaoke|off vocal/i.test(s.name);
+/** What plays: the room's songs, less the hidden ones, of the kind (main or instrumental), character, version or faction picked, in the order picked. */
 function pool(hidden = false) {
-  const list = base().filter((s) => picks.hidden.includes(s.id) === hidden && SIFT.every(([k]) => !sift[k] || tagsOf(s)[k].includes(sift[k])));
+  const list = base().filter((s) => picks.hidden.includes(s.id) === hidden && (hidden || plays === 'all' || (plays === 'inst') === isInst(s)) && SIFT.every(([k]) => !sift[k] || tagsOf(s)[k].includes(sift[k])));
   const o = set.order;
   if (!o) return list;
   const byName = (a, b) => a.localeCompare(b, undefined, { sensitivity: 'base', numeric: true });
@@ -199,6 +202,9 @@ function drawSong() {
   if (s) {
     $('title').textContent = s.name;
     $('album').textContent = both() ? `${s.album} · ${ROOMS[s.game].name}` : s.album;
+  } else if (plays !== 'all' && base().some((s) => !picks.hidden.includes(s.id))) {
+    $('title').textContent = plays === 'inst' ? 'No instrumentals here' : 'No main versions here';
+    $('album').textContent = 'Pick “All” in the song list to hear the rest.';
   } else if (base().length) {
     $('title').textContent = 'Every song here is hidden';
     $('album').textContent = 'Open “Hidden” in the song list to bring some back.';
@@ -310,6 +316,7 @@ setInterval(() => {
   if (!ready || !song()) return;
   const d = player.getDuration?.() || 0, t = player.getCurrentTime?.() || 0;
   const v = player.getVideoData?.();
+  if (playing && song()?.list && plays === 'main' && isInst({ name: v?.title ?? '' })) return step(1);
   if (song()?.list && v?.video_id && v.video_id !== videoNow) { videoNow = v.video_id; $('title').textContent = v.title || song().name; drawCover(); }
   // Playing, but the song's clock isn't moving: YouTube is showing an ad or still loading.
   const S = player.getPlayerState?.();
@@ -495,7 +502,6 @@ const icon = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/
 const groupOf = (s) => (room === 'favs' ? ROOMS[s.game].name : `${s.game}|${s.album}`);
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const when = (d) => (d ? `${MONTHS[+d.slice(5, 7) - 1]} ${d.slice(0, 4)}` : '');
-const isInst = (s) => /instrumental|伴奏|karaoke|off vocal/i.test(s.name);
 const el = (tag, text, cls) => { const e = document.createElement(tag); if (text) e.textContent = text; if (cls) e.className = cls; return e; };
 function drawList() {
   const shown = document.querySelectorAll('details'), open = new Set([...shown].filter((d) => d.open).map((d) => d.dataset.a));
@@ -506,7 +512,6 @@ function drawList() {
   const from = off ? hiddenOnes : songs, groups = new Map();
   let n = 0;
   for (const s of from) {
-    if (!off && versions !== 'all' && (versions === 'inst') !== isInst(s)) continue;
     if (q && !`${s.name} ${s.album}`.toLowerCase().includes(q)) continue;
     n++;
     const g = groupOf(s);
@@ -569,7 +574,15 @@ function drawList() {
   markSong();
 }
 $('find').oninput = drawList;
-for (const b of $('vers').children) b.onclick = () => { versions = b.dataset.v; for (const x of $('vers').children) x.setAttribute('aria-pressed', x === b); drawList(); };
+for (const b of $('vers').children) b.onclick = () => { versions = b.dataset.v; for (const x of $('vers').children) x.setAttribute('aria-pressed', x === b);
+  // “Hidden” only shows a list; the others also choose what plays.
+  if (versions === 'hidden' || versions === plays) return drawList();
+  plays = versions;
+  const s = song(), was = playing;
+  resift();
+  // A song of the other kind makes way at once, for the same album's version if there is one.
+  if (s && !songs.includes(s)) load(songs.find((x) => x.album === s.album && x.game === s.game) ?? songs[0], was);
+};
 
 /* ---------- Rooms ---------- */
 async function getList(g) {
