@@ -82,6 +82,7 @@ h1{margin:0 0 12px;font:600 clamp(32px,4.2vw,50px)/1.05 Lexend,sans-serif;letter
   <p class="sign"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 1.800 3.100 6.700 7.300.900-5.400 5 1.400 7.200L12 18l-6.400 3.600L7 14.400l-5.400-5 7.300-.900Z" fill="#dfe5ec" stroke="#24110e" stroke-width="2" stroke-linejoin="round"/><path d="m12 4.500 0 11.500-4 2 1-4.500-3.500-3 4.600-.600Z" fill="#fff"/></svg>SilverStarNeo</b> Galactic Café</p>
   <h1>Pick your game, build your team</h1>
   <p class="lead">Free team builders for phone and PC. No account needed, and your teams are saved in your own browser.</p>
+  <nav class="ways" aria-label="More at the café"><a href="calendar/">Events &amp; codes</a><a href="music/">Music Room</a></nav>
  </div>
  <div class="scene">
   <div class="cup"><svg viewBox="0 0 500 400" aria-hidden="true"><defs><linearGradient id="rim" x2="1"><stop stop-color="#fff3dc"/><stop offset=".55" stop-color="#eed3ae"/><stop offset="1" stop-color="#bd8f64"/></linearGradient><clipPath id="mug"><path d="M15 130C18 262 58 372 112 394Q205 410 298 394C352 372 392 262 395 130Z"/></clipPath></defs>
@@ -146,7 +147,7 @@ h1{margin:0 0 12px;font:600 clamp(32px,4.2vw,50px)/1.05 Lexend,sans-serif;letter
 .melt{--m:130px;position:relative;isolation:isolate}
 .melt::before{content:"";position:absolute;z-index:-1;inset:calc(var(--m)*-1) 0 0;background:var(--bg);-webkit-mask:linear-gradient(#0000,#0001 calc(var(--m)*.15),#0004 calc(var(--m)*.35),#0008 calc(var(--m)*.5),#000b calc(var(--m)*.65),#000e calc(var(--m)*.85),#000 var(--m));mask:linear-gradient(#0000,#0001 calc(var(--m)*.15),#0004 calc(var(--m)*.35),#0008 calc(var(--m)*.5),#000b calc(var(--m)*.65),#000e calc(var(--m)*.85),#000 var(--m));pointer-events:none}
 .bar{padding-bottom:128px}
-.tunes{--bg:linear-gradient(100deg,#5b2730,#6a3350 45%,#3d3a78);z-index:5;padding:26px 0 132px}
+.tunes{--bg:linear-gradient(100deg,#5b2730,#6a3350 45%,#3d3a78);z-index:6;padding:26px 0 132px}
 .tunes .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:36px;align-items:center}
 .tunes h2{margin:0 0 8px;font-size:32px;line-height:1.1;font-weight:600}.tunes p{margin:0 0 20px;max-width:46ch}
 .doors{display:flex;flex-wrap:wrap;gap:12px}
@@ -156,6 +157,23 @@ h1{margin:0 0 12px;font:600 clamp(32px,4.2vw,50px)/1.05 Lexend,sans-serif;letter
 .tunes:hover .arc .disc,.tunes:hover .deck .art{animation-play-state:running}.tunes:hover .deck .arm{transform:rotate(24deg)}
 @media(max-width:760px){.tunes .in{grid-template-columns:minmax(0,1fr)}.pair{order:-1}}
 </style>
+<style>
+.dates{--bg:linear-gradient(100deg,#1f4a58,#2c4674 50%,#4b3a78);z-index:5;padding:20px 0 132px}
+.dates .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:36px;align-items:center}
+.dates h2{margin:0 0 8px;font-size:32px;line-height:1.1;font-weight:600}.dates p{margin:0 0 20px;max-width:46ch}
+.doors.d a{background:#ffb547;box-shadow:inset 0 -5px #d18a24;color:#2a1605}.doors.d a+a{background:#9fd6dd;box-shadow:inset 0 -5px #6ba9b1;color:#0c2a30}
+.board{position:relative;padding:20px 20px 18px;border:3px solid var(--ink);border-radius:16px;background:repeating-linear-gradient(2deg,#0000 0 9px,#5a321d33 9px 10.5px),linear-gradient(#a86d41,#87522f);box-shadow:inset 0 2px #e0b184,0 14px 26px #0006}
+.board h3{margin:0 76px 12px 2px;font-size:20px;font-weight:600;color:#fff6e4}.board img{position:absolute;right:14px;bottom:calc(100% - 52px);width:84px;height:auto}
+.board ul{display:grid;gap:8px;margin:0;padding:0;list-style:none}.board li{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:9px 12px;border:2px solid var(--ink);border-radius:10px;background:#fff3dc;color:#3a1c10;line-height:1.3;overflow-wrap:anywhere}
+.board li b{font-weight:600;white-space:nowrap}.board i{min-width:44px;padding:1px 7px;border-radius:7px;font-style:normal;font-size:13px;font-weight:600;text-align:center}.board .b-nte i{background:#f7a3cb;color:#2a0719}.board .b-zzz i{background:#c8d600;color:#141604}.board .b-sp i{background:#8fb4f0;color:#0b1733}
+.ways{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.ways a{display:flex;align-items:center;min-height:46px;padding:7px 18px;border:2px solid var(--ink);border-radius:99px;background:#fbead0;color:#3a1c10;font-weight:500;text-decoration:none}.ways a:hover{background:#fff}
+@media(max-width:760px){.dates .in{grid-template-columns:minmax(0,1fr);gap:58px}.ways{justify-content:center}}
+</style>
+<section class="dates melt"><div class="in"><div>
+ <h2>Never miss an event or code</h2>
+ <p>A calendar of events, banners and redeem codes for all three games: what's on, when it started and when it ends. Tick things off as you go.</p>
+ <div class="doors d"><a href="calendar/">Open the calendar</a><a href="calendar/#codes">Redeem codes</a></div>
+</div><div class="board" id="board" hidden><img src="assets/cortado-detective.svg" alt="" width="256" height="256" loading="lazy"><h3>Ending next</h3><ul id="ending"></ul></div></div></section>
 <section class="tunes melt"><div class="in"><div>
  <h2>Step into the Music Room</h2>
  <p>Official songs from Zenless Zone Zero and Neverness to Everness, played on a record player or an Arc. Play one game, mix both, or save your favourites.</p>
@@ -167,14 +185,14 @@ h1{margin:0 0 12px;font:600 clamp(32px,4.2vw,50px)/1.05 Lexend,sans-serif;letter
 
 
 <style>
-.crew{--bg:#cfe89b;z-index:6;color:#1f2f10;padding:30px 0 0}
+.crew{--bg:#cfe89b;z-index:7;color:#1f2f10;padding:30px 0 0}
 .crew .in{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:28px;align-items:end}
 .crew h2{margin:0 0 6px;font-size:32px;line-height:1.1;font-weight:600}.crew p{margin:0 0 18px;max-width:52ch}
 .links{display:flex;flex-wrap:wrap;gap:10px;padding-bottom:92px}
 .links a{display:flex;align-items:center;gap:9px;min-height:46px;padding:8px 18px;border-radius:99px;background:#1f2f10;color:#f3ffe4;text-decoration:none;font-weight:500}
 .links a:hover{background:#38541d}.links svg{width:19px;height:19px;flex:none}
 .peek{height:190px;clip-path:inset(-60px -40px 0)}.peek>div{position:relative;width:210px;margin:auto;rotate:12deg}.peek img{position:relative;display:block;width:100%;height:auto}
-footer.melt{--m:76px;--bg:var(--space);z-index:7}
+footer.melt{--m:76px;--bg:var(--space);z-index:8}
 footer{padding:28px 0 36px;font-size:14px;color:var(--soft)}footer p{margin:0 0 8px;max-width:95ch}
 @media(max-width:640px){.crew .in{grid-template-columns:minmax(0,1fr);gap:0}.peek{height:172px}.peek>div{width:180px;margin-right:12px}.links{padding-bottom:24px}}
 </style>
@@ -248,5 +266,19 @@ for(const id in bots){
 
 }</script>
 <script src="assets/tails.js"></script>
+<script src="calendar/data.js"></script>
+<script src="calendar/core.js"></script>
+<script>{
+// The next four things to end, leaving out games hidden and things ticked off on the calendar.
+const now = Date.now(), { games, done } = Cal.set(), tag = { nte: 'NTE', zzz: 'ZZZ', sp: 'SP' };
+const next = Cal.all().filter((x) => x.end && Cal.state(x, now) === 'now' && games.includes(x.g) && !done.includes(x.id)).sort((a, b) => a.end.t - b.end.t).slice(0, 4);
+document.getElementById('board').hidden = !next.length;
+document.getElementById('ending').append(...next.map((x) => {
+  const li = document.createElement('li'), g = document.createElement('i'), b = document.createElement('b');
+  li.className = `b-${x.g}`; g.textContent = tag[x.g]; b.textContent = `${Cal.span(x.end.t - now)} left`;
+  li.append(g, x.name.replace(/^Banner: /, ''), b);
+  return li;
+}));
+}</script>
 </body>
 </html>
